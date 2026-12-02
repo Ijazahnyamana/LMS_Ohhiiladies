@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-canvas: #FAF6F4;
+  --color-surface-DEFAULT: #FFFFFF;
+  --color-surface-elevated: #FFFDFC;
+  --color-surface-subtle: #F3EAE6;
+
+  --color-ink-primary: #3A141B;
+  --color-ink-secondary: #5C3B42;
+  --color-ink-muted: #75555C;
+
+  --color-accent-primary: #6E2B36;
+  --color-accent-primaryHover: #541D26;
+  --color-accent-blush: #FCEAEA;
+  --color-accent-blushBorder: #D98A8A;
+  --color-accent-sage: #E9F0E6;
+  --color-accent-sageText: #3D5538;
+
+  --color-status-amberBg: #FDF3E3;
+  --color-status-amberText: #7A4A10;
+  --color-status-alertBg: #FDECEC;
+  --color-status-alertText: #8C1D2E;
+}
+
+:root {
+  --bg-canvas: #FAF6F4;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FFFDFC;
+  --bg-surface-subtle: #F3EAE6;
+  --text-primary: #3A141B;
+  --text-secondary: #5C3B42;
+  --text-muted: #75555C;
+  --border-subtle: rgba(94, 33, 43, 0.13);
+  --border-strong: rgba(94, 33, 43, 0.28);
+  --accent-primary: #6E2B36;
+  --accent-blush: #FCEAEA;
+  --accent-sage: #E9F0E6;
+  --accent-sage-text: #3D5538;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(
+        circle at 0% 0%,
+        rgba(176, 189, 171, 0.34) 0%,
+        rgba(176, 189, 171, 0) 44%
+      ),
+      radial-gradient(
+        circle at 100% 100%,
+        rgba(238, 178, 178, 0.32) 0%,
+        rgba(238, 178, 178, 0) 46%
+      );
+    background-attachment: fixed;
+    color: var(--text-primary);
+    caret-color: var(--accent-primary);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: #F6D4D6;
+    color: #3A141B;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  /* Custom subtle scrollbar matching brand palette */
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(110, 43, 54, 0.24);
+    border-radius: 999px;
+    border: 2px solid var(--bg-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(110, 43, 54, 0.42);
+  }
+}
+
+/* Single elevation rule: crisp hairline border, never ghost card border + heavy shadow */
+.surface-panel {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.surface-tinted {
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.editorial-wash {
+  background: linear-gradient(
+    152deg,
+    rgba(233, 240, 230, 0.72) 0%,
+    rgba(255, 253, 252, 0.96) 52%,
+    rgba(252, 234, 234, 0.74) 100%
+  );
+  border: 1px solid var(--border-subtle);
+}
+
+.prose-measure {
+  max-width: 68ch;
+}
+
+.ui-transition {
+  transition-property: background-color, border-color, color, opacity, transform;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.pressable {
+  transition-property: background-color, border-color, color, transform, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-enter {
+  animation: panelReveal 220ms var(--ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print mode tailored cleanly for Kartu Konsultasi Pribadi */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #1A1A1A !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-card {
+    border: 1px solid #888 !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+  }
+}
