@@ -110,10 +110,10 @@ export function SafeSpaceView({
       {/* Header */}
       <div>
         <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink-primary">
-          Ruang Aman, Sesi Live &amp; Pendampingan
+          Ruang Aman, Sesi Live &amp; Teman Belajar
         </h2>
         <p className="text-xs sm:text-sm text-ink-secondary mt-1 prose-measure leading-relaxed">
-          Dirancang agar peserta dengan jadwal padat tetap terhubung tanpa kewalahan (overwhelmed): kanal tanya anonim, eskalasi tanda bahaya otomatis, sesi ≤60 menit + rekaman, dan habit buddy.
+          Dibuat tenang biar kamu yang sibuk kerja atau merawat keluarga tetap bisa belajar tanpa pusing mengejar ratusan chat. Ada ruang tanya anonim, jadwal kelas maksimal 60 menit lengkap dengan rekaman, dan catatan kebiasaan.
         </p>
       </div>
 
@@ -447,7 +447,7 @@ export function SafeSpaceView({
             </span>
           </div>
           <p className="text-xs text-ink-secondary leading-relaxed">
-            Bantu tim memperbaiki kohor pilot secara jujur (Evaluasi Tingkat 1). Kritik konstruktif sangat kami hargai.
+            Beri masukan jujur biar kelas berikutnya makin nyaman dan relevan buatmu. Kritik langsung sangat kami tunggu.
           </p>
 
           <div>

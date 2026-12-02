@@ -151,10 +151,10 @@ export function RhythmView({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink-primary">
-            Pola Siklusku · <span className="italic font-semibold text-accent-primary">&ldquo;Normal gak ya?&rdquo;</span>
+            Siklusku · <span className="italic font-semibold text-accent-primary">&ldquo;Normal gak ya?&rdquo;</span>
           </h2>
           <p className="text-xs sm:text-sm text-ink-secondary mt-1">
-            Bandingkan catatan siklus pribadimu dengan rujukan klinis FIGO 2018 &amp; ACOG 2015 secara non-diagnostik.
+            Lihat apakah jadwal, lama haid, dan gejala terbarumu masih dalam batas normal menurut FIGO 2018 &amp; ACOG 2015.
           </p>
         </div>
 
@@ -490,10 +490,10 @@ export function RhythmView({
                   id="checkin-heading"
                   className="font-serif text-2xl font-bold text-ink-primary"
                 >
-                  Check-in Harian (1 Ketukan)
+                  Check-in Harian
                 </h3>
                 <p className="text-xs sm:text-sm text-ink-secondary mt-0.5">
-                  Catat suasana hati, aliran, gejala fisik, serta sinyal tanda bahaya hari ini.
+                  Pilih suasana hati, deras aliran, dan rasa di badanmu hari ini—cukup sekali ketuk.
                 </p>
               </div>
 

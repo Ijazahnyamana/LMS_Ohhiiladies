@@ -139,10 +139,10 @@ export function SettingsModal({
               id="setup-modal-title"
               className="font-serif text-2xl sm:text-3xl font-bold text-ink-primary"
             >
-              Atur Data Siklus &amp; Profil
+              Atur Siklus &amp; Profil
             </h2>
             <p className="text-xs text-ink-secondary mt-1">
-              Data ini dipakai untuk membandingkan polamu dengan rujukan klinis FIGO 2018 &amp; ACOG 2015.
+              Data ini dipakai buat menghitung hari siklus dan membandingkan polamu dengan rujukan FIGO 2018 &amp; ACOG 2015.
             </p>
           </div>
           <button

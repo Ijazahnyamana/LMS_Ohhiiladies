@@ -59,7 +59,7 @@ export function FiqhTrackView({
             Simulasi Pemetaan Darah Wanita (Fikih Haid &amp; Istihadhah)
           </h3>
           <p className="text-xs sm:text-sm text-ink-secondary prose-measure leading-relaxed">
-            Menjawab kebutuhan sensitivitas keagamaan di komunitas (Bagian 24.1) secara berdampingan dengan batas keselamatan klinis FIGO.
+            Panduan belajar opsional untuk membantu membedakan darah haid dan istihadhah, berdampingan dengan batas aman medis FIGO.
           </p>
         </div>
 

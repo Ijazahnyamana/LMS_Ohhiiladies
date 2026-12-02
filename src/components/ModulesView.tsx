@@ -186,10 +186,10 @@ export function ModulesView({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h4 className="font-serif text-xl font-bold text-ink-primary">
-              Tiga Keputusan Penutup Modul
+              Pilih Satu Langkah Penutup Modul
             </h4>
             <p className="text-xs text-ink-secondary">
-              Prinsip In Her Cycle: bukan sekadar &ldquo;dengarkan tubuhmu&rdquo;, melainkan menentukan langkah konkret berikutnya.
+              Dari materi ini, keputusan apa yang paling pas untuk kondisimu sekarang?
             </p>
           </div>
           {selectedDecision && (
@@ -244,10 +244,10 @@ export function ModulesView({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink-primary">
-              Kurikulum Kohor 6 Minggu
+              Kurikulum 6 Minggu
             </h2>
             <p className="text-xs sm:text-sm text-ink-secondary mt-1 prose-measure">
-              Cycle Literacy &amp; Decision Program — 6 modul inti (sesi ≤60 menit + latihan praktis), Fact-check Corner, Pre/Post-Test, dan Jalur Opsional Spiritual.
+              Belajar pelan-pelan dalam 6 modul singkat (≤60 menit + latihan praktis), Fact-check Corner, cek pemahaman awal–akhir, dan jalur opsional fikih.
             </p>
           </div>
 
@@ -420,13 +420,13 @@ export function ModulesView({
 
             <div className="surface-tinted rounded-[12px] p-3.5 lg:max-w-xs shrink-0 space-y-1">
               <span className="text-[11px] font-bold uppercase tracking-wider text-accent-primary block">
-                Target Kemampuan ({currentModule.loCode})
+                Yang Akan Kamu Kuasai · {currentModule.loCode}
               </span>
               <p className="text-xs text-ink-secondary leading-relaxed">
                 {currentModule.loSummary}
               </p>
               <p className="text-[11px] text-ink-muted pt-1">
-                Bukti: {currentModule.evidenceAnchors.join(' · ')}
+                Rujukan: {currentModule.evidenceAnchors.join(' · ')}
               </p>
             </div>
           </div>
@@ -617,10 +617,10 @@ export function ModulesView({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h4 className="font-serif text-2xl font-bold text-ink-primary">
-                    Latihan M2 · Klasifikasi 6 Studi Kasus Nyata (Dianonimkan)
+                    Latihan M2 · Tebak 6 Kasus Siklus Nyata
                   </h4>
                   <p className="text-xs sm:text-sm text-ink-secondary mt-0.5">
-                    Pilih klasifikasi tiap pola untuk melatih LO3 (target usulan pilot ≥ 75% tepat).
+                    Coba nilai tiap pola cerita (tanpa nama asli): masih normal, perlu diamati dulu, atau sebaiknya periksa ke dokter?
                   </p>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-surface-subtle text-xs font-bold text-ink-primary tabular-nums">
@@ -747,7 +747,7 @@ export function ModulesView({
 
               <div className="space-y-4">
                 <h4 className="font-serif text-2xl font-bold text-ink-primary">
-                  Latihan M3 · Skenario Keputusan Tanda Bahaya (LO5)
+                  Latihan M3 · Kalau Ini Terjadi, Apa Langkahmu?
                 </h4>
                 {RED_FLAG_SCENARIOS_M3.map((sc, idx) => {
                   const chosenOptId = learning.redFlagScenarioAnswers[sc.id];
@@ -806,10 +806,10 @@ export function ModulesView({
                 <div>
                   <h4 className="font-serif text-2xl font-bold text-ink-primary inline-flex items-center gap-2">
                     <Utensils className="w-5 h-5 text-accent-primary" aria-hidden="true" />
-                    <span>Latihan M4 · Rencana Makan Bahan Lokal &amp; Gerak 7 Hari (LO7)</span>
+                    <span>Latihan M4 · Rencana Makan Bahan Lokal &amp; Gerak 7 Hari</span>
                   </h4>
                   <p className="text-xs sm:text-sm text-ink-secondary mt-0.5">
-                    Sesuaikan menu berbahan lokal terjangkau &amp; target gerak harianmu. Perubahan tersimpan otomatis.
+                    Ubah saja menunya ikut masakan yang biasa ada di rumah atau warung dekatmu. Semua perubahan otomatis tersimpan.
                   </p>
                 </div>
               </div>
@@ -883,10 +883,10 @@ export function ModulesView({
                 <div>
                   <h4 className="font-serif text-2xl font-bold text-ink-primary inline-flex items-center gap-2">
                     <HeartHandshake className="w-5 h-5 text-accent-primary" aria-hidden="true" />
-                    <span>Latihan M5 · Skrip 3 Kalimat Pembuka Percakapan (LO8)</span>
+                    <span>Latihan M5 · Siapkan 3 Kalimat Pembuka Obrolan</span>
                   </h4>
                   <p className="text-xs sm:text-sm text-ink-secondary mt-0.5">
-                    Pilih lawan bicara untuk memuat templat awal, lalu ubah dengan bahasamu sendiri agar lebih nyaman membuka percakapan.
+                    Pilih mau cerita ke siapa, lalu sesuaikan kalimatnya dengan gaya bicaramu sendiri biar nggak canggung waktu mulai ngobrol.
                   </p>
                 </div>
 

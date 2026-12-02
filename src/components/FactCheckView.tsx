@@ -56,10 +56,10 @@ export function FactCheckView({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-ink-primary">
-              Fact-check Corner · Pilah Informasi Kredibel
+              Fact-check Corner · Cara Saring Info Kesehatan
             </h3>
             <p className="text-xs sm:text-sm text-ink-secondary prose-measure mt-1 leading-relaxed">
-              Latih kemampuan LO4 untuk menguji klaim viral seputar siklus, vaksin HPV, suplemen, dan diet dengan 4 kriteria sumber.
+              Latihan cepat menilai konten viral soal haid, vaksin HPV, suplemen, dan diet memakai 4 pertanyaan cek sumber.
             </p>
           </div>
           <span className="px-3 py-1.5 rounded-full bg-surface-elevated border border-[rgba(94,33,43,0.14)] text-xs font-bold text-ink-primary tabular-nums self-start sm:self-auto whitespace-nowrap">
@@ -192,7 +192,7 @@ export function FactCheckView({
               <span>Register Sumber &amp; Tata Kelola Klinis</span>
             </h4>
             <p className="text-xs text-ink-secondary mt-0.5">
-              Setiap klaim memisahkan secara jujur antara Fakta Ilmiah (FS), Rekomendasi Klinis (RK), dan Kepercayaan Tradisional/Belum Terverifikasi (Desember 2026).
+              Di sini kami pisahkan dengan jujur mana panduan dokter, mana temuan riset, dan mana kebiasaan tradisional yang belum terbukti secara medis (Desember 2026).
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-sage text-accent-sageText text-xs font-bold">

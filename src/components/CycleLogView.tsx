@@ -148,10 +148,10 @@ export function CycleLogView({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <h3 className="font-serif text-2xl sm:text-3xl font-bold text-ink-primary">
-            Kalender &amp; Riwayat Multi-Siklus
+            Kalender &amp; Riwayat Siklus
           </h3>
           <p className="text-xs sm:text-sm text-ink-secondary mt-0.5">
-            Catat minimal 3 siklus agar selisih keteraturan dan tren panjang siklusmu terbaca akurat.
+            Catat minimal 3 kali mulai haid supaya kamu bisa lihat seberapa teratur jadwalmu dari bulan ke bulan.
           </p>
         </div>
 

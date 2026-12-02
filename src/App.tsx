@@ -262,8 +262,8 @@ export default function App() {
     });
     setPreviewPhaseKey(null);
 
-    showToast('Hari ke-1 haid dicatat hari ini & ditambahkan ke riwayat siklus.', {
-      actionLabel: 'Urungkan',
+    showToast('Hari ke-1 haid dicatat hari ini dan masuk ke riwayat siklusmu.', {
+      actionLabel: 'Batalkan',
       onAction: () => {
         setAppState((prev) => ({
           ...prev,
@@ -271,7 +271,7 @@ export default function App() {
           cycleHistory: previousHistory,
           selectedCalendarDate: previousSelectedDate,
         }));
-        showToast('Catatan awal siklus dikembalikan seperti semula.');
+        showToast('Tanggal awal siklus dikembalikan seperti sebelumnya.');
       },
     });
   };
@@ -536,11 +536,11 @@ export default function App() {
     });
     const decisionText =
       decision === 'periksa'
-        ? 'Periksa — buka Kartu Konsultasi kapan pun siap'
+        ? 'Periksa — buka Kartu Konsultasi kapan pun kamu siap'
         : decision === 'ubah'
           ? 'Ubah Kebiasaan'
           : 'Amati';
-    showToast(`Keputusan modul dicatat: ${decisionText}.`);
+    showToast(`Keputusan tersimpan: ${decisionText}.`);
   };
 
   // M1 Myth vs Fact quiz handlers

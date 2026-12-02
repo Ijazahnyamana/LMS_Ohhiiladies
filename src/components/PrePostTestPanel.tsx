@@ -77,10 +77,10 @@ export function PrePostTestPanel({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[rgba(94,33,43,0.12)]">
         <div className="space-y-1">
           <h3 className="font-serif text-2xl sm:text-3xl font-bold text-ink-primary">
-            Evaluasi Pembelajaran · Pre-Test &amp; Post-Test (10 Soal Identik)
+            Cek Pemahaman Awal &amp; Akhir (10 Soal)
           </h3>
           <p className="text-xs sm:text-sm text-ink-secondary prose-measure leading-relaxed">
-            Mengukur peningkatan pemahaman nyata dari Pekan 0 hingga akhir kohor (Evaluasi Tingkat 2 Kirkpatrick) pada 4 parameter siklus, tanda bahaya, fact-check, gizi, dan KB.
+            Isi 10 pertanyaan singkat ini di awal (Pre-Test) dan di akhir kelas (Post-Test) supaya kamu bisa lihat sendiri sejauh mana pemahamanmu berkembang.
           </p>
         </div>
 
@@ -159,8 +159,8 @@ export function PrePostTestPanel({
               </p>
               <p className="text-xs text-ink-secondary mt-0.5 leading-relaxed">
                 {mode === 'pre'
-                  ? 'Bagus! Sekarang pelajari Modul 1–6 & Fact-check Corner, lalu kerjakan Post-Test untuk melihat perkembanganmu.'
-                  : 'Target penguasaan usulan pilot adalah ≥ 75–80%. Tinjau kembali pembahasan di bawah untuk soal yang masih keliru.'}
+                  ? 'Sip, nilai awalmu sudah tersimpan! Sekarang santai saja pelajari Modul 1–6 dan Fact-check Corner, lalu ulangi di Post-Test buat lihat perbedaannya.'
+                  : 'Keren! Kamu bisa baca ulang pembahasan di bawah untuk bagian yang masih kurang pas.'}
               </p>
             </div>
           </div>

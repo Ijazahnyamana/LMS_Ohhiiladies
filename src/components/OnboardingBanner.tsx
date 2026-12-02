@@ -27,23 +27,23 @@ const FOCUS_OPTIONS: Array<{
 }> = [
   {
     id: 'pembaca-siklus',
-    title: 'Pembaca Siklus (S1)',
-    desc: 'Ingin tahu pola maju-mundur/durasi/flek masih normal atau perlu periksa.',
+    title: 'Kenali Pola Siklus',
+    desc: 'Penasaran jadwal maju-mundur, lama haid, atau flek masih normal atau perlu dicek.',
   },
   {
     id: 'gaya-hidup',
-    title: 'Gaya Hidup & Nutrisi (S3)',
-    desc: 'Ingin panduan gizi lokal, suplemen, dan gerak yang berbasis bukti.',
+    title: 'Makan & Gaya Hidup',
+    desc: 'Cari panduan gizi bahan lokal, suplemen, dan olahraga yang masuk akal dan terbukti.',
   },
   {
     id: 'fase-hidup',
-    title: 'Perencana Fase Hidup (S2)',
-    desc: 'Fokus pra-nikah, KB, fertilitas, atau pertanyaan privat (Jalur Modul 6).',
+    title: 'Rencana Fase Hidup',
+    desc: 'Ingin bahas pra-nikah, KB, kesuburan, atau topik privat di ruang tertutup.',
   },
   {
     id: 'jadwal-padat',
-    title: 'Jadwal Padat / Beban Ganda (S4)',
-    desc: 'Butuh sesi singkat ≤60 menit, rekaman, dan panduan ringkas tanpa beban.',
+    title: 'Jadwal Padat & Sibuk',
+    desc: 'Butuh kelas singkat maksimal 60 menit, ada rekaman, dan nggak nambah beban harian.',
   },
 ];
 
@@ -129,13 +129,10 @@ export function OnboardingBanner({
             id="onboarding-heading"
             className="font-serif text-2xl sm:text-3xl font-bold text-ink-primary"
           >
-            Pekan 0 · Onboarding &amp; Persetujuan Kohor 6 Minggu
+            Selamat Datang di Kelas 6 Minggu In Her Cycle
           </h2>
           <p className="text-xs sm:text-sm text-ink-secondary prose-measure leading-relaxed">
-            Janji belajar In Her Cycle:{' '}
-            <em className="text-ink-primary font-medium">
-              &ldquo;Dalam 6 minggu, kamu bisa membaca pola siklusmu sendiri, tahu kapan variasinya masih normal, dan tahu kapan serta ke siapa harus memeriksakan diri.&rdquo;
-            </em>
+            Dalam 6 minggu, kamu akan terbiasa membaca pola siklusmu sendiri, tahu kapan variasinya masih aman, dan tahu kapan serta ke siapa harus periksa.
           </p>
         </div>
         {onboarding.completed && (
@@ -266,9 +263,9 @@ export function OnboardingBanner({
             />
             <span className="text-xs text-ink-secondary leading-relaxed">
               <strong className="text-ink-primary block mb-0.5">
-                Kebijakan Tanpa Diagnosis
+                Edukasi, Bukan Diagnosis Medis
               </strong>
-              Saya memahami bahwa In Her Cycle adalah program edukasi literasi siklus, bukan alat diagnosis medis atau pengganti pemeriksaan bidan/dokter.
+              Saya paham kelas ini dibuat untuk membantu saya mengenali pola siklus, bukan pengganti pemeriksaan langsung bidan atau dokter.
             </span>
           </label>
 
@@ -281,9 +278,9 @@ export function OnboardingBanner({
             />
             <span className="text-xs text-ink-secondary leading-relaxed">
               <strong className="text-ink-primary block mb-0.5">
-                Privasi Data Kesehatan (UU PDP No. 27/2022)
+                Data Tersimpan Aman di Perangkat Sendiri (UU PDP)
               </strong>
-              Saya setuju data siklus, pre/post-test, dan kartu konsultasi saya disimpan secara lokal di peramban perangkat ini dan dapat saya hapus kapan saja.
+              Saya setuju catatan haid, hasil kuis, dan Kartu Konsultasi disimpan lokal di browser perangkat ini dan bisa saya hapus kapan saja.
             </span>
           </label>
         </div>

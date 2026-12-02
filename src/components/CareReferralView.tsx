@@ -83,10 +83,10 @@ export function CareReferralView({
       <div className="no-print flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink-primary">
-            Kartu Konsultasi &amp; Jalur Rujukan
+            Kartu Konsultasi &amp; Jalur Periksa
           </h2>
           <p className="text-xs sm:text-sm text-ink-secondary mt-1 prose-measure">
-            Jembatan nyata dari edukasi ke layanan kesehatan: siapkan ringkasan pola siklusmu dan kenali pilihan fasilitas publik maupun privat tanpa rasa takut.
+            Biar kamu nggak bingung atau deg-degan waktu ke faskes: bawa ringkasan siklus ini dan lihat pilihan layanan publik maupun privat yang paling pas.
           </p>
         </div>
 
@@ -127,7 +127,7 @@ export function CareReferralView({
               Kartu Konsultasi Pribadi · In Her Cycle
             </h3>
             <p className="text-xs text-ink-secondary mt-0.5">
-              Bawa kartu ini (cetak atau tampilkan di ponsel) saat mengunjungi Puskesmas, bidan, atau dokter SpOG agar kamu tidak bingung saat ditanya.
+              Bawa catatan ini (cetak atau tunjukkan langsung di HP) waktu periksa ke Puskesmas, bidan, atau dokter kandungan supaya kamu nggak blank saat ditanya riwayat haidmu.
             </p>
           </div>
           <span className="px-3 py-1 rounded-full bg-surface-subtle text-xs font-bold text-ink-primary self-start sm:self-auto whitespace-nowrap">
@@ -259,7 +259,7 @@ export function CareReferralView({
           <div className="lg:col-span-6 space-y-4">
             <div className="space-y-2.5">
               <span className="block text-xs font-bold text-ink-primary">
-                4. Tiga Pertanyaan Prioritas untuk Tenaga Kesehatan (LO6)
+                4. Tiga Pertanyaan Penting untuk Bidan / Dokter
               </span>
               {([0, 1, 2] as const).map((idx) => (
                 <div key={idx}>

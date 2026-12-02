@@ -197,36 +197,36 @@ export function evaluateCyclePattern(
       ...sorted.map((r) => r.periodDuration)
     );
     activeRedFlags.push(
-      `Durasi haid tercatat ${maxDur} hari (melewati batas normal FIGO ≤ 8 hari).`
+      `Lama haidmu tercatat ${maxDur} hari, sudah lewat batas normal FIGO (maksimal 8 hari).`
     );
   } else if (latestPeriodDuration === 8) {
     observations.push(
-      'Durasi haid 8 hari masih dalam batas FIGO (≤ 8 hari), namun melewati ambang evaluasi ACOG (> 7 hari). Lanjutkan pencatatan volume aliran.'
+      'Lama haid 8 hari masih masuk batas FIGO (≤ 8 hari), tapi sudah lewat batas cek ACOG (> 7 hari). Perhatikan seberapa deras alirannya.'
     );
   }
 
   // 2. Amenorrhea / > 90 days since last period
   if (daysSinceLastPeriod > 90) {
     activeRedFlags.push(
-      `Jeda sejak haid terakhir sudah ${daysSinceLastPeriod} hari (> 90 hari, perlu evaluasi tenaga kesehatan).`
+      `Sudah ${daysSinceLastPeriod} hari sejak haid terakhirmu (lebih dari 90 hari), sebaiknya segera dicek ke tenaga kesehatan.`
     );
   }
 
   // 3. Cycle frequency outside FIGO 24-38 days
   if (averageCycleLength < 24 || averageCycleLength > 38) {
     activeRedFlags.push(
-      `Rata-rata panjang siklus ${averageCycleLength} hari berada di luar rentang rujukan FIGO (24–38 hari).`
+      `Rata-rata siklusmu ${averageCycleLength} hari, berada di luar rentang normal FIGO (24–38 hari).`
     );
   } else if (!acogFrequencyOk) {
     observations.push(
-      `Rata-rata siklus ${averageCycleLength} hari masih dalam rentang FIGO (24–38 hari), meski di atas ambang ACOG dewasa (21–35 hari). Bila konsisten dan tanpa gejala berat, lanjutkan pemantauan.`
+      `Rata-rata siklusmu ${averageCycleLength} hari—masih masuk rentang FIGO (24–38 hari), walau sedikit di atas batas ACOG dewasa (21–35 hari). Kalau rutin dan tanpa keluhan berat, lanjutkan dulu pemantauannya.`
     );
   }
 
   // 4. Regularity variation > limit
   if (variationDays !== null && variationDays > regularityLimit) {
     observations.push(
-      `Selisih siklus terpendek (${shortestCycle} hari) dan terpanjang (${longestCycle} hari) adalah ${variationDays} hari—melebihi batas keteraturan FIGO ≤ ${regularityLimit} hari untuk kelompok usia ${settings.ageGroup} tahun.`
+      `Jarak antara siklus terpendek (${shortestCycle} hari) dan terpanjangmu (${longestCycle} hari) berselisih ${variationDays} hari—sedikit lewat batas teratur FIGO ≤ ${regularityLimit} hari untuk usia ${settings.ageGroup} tahun.`
     );
   }
 
@@ -244,32 +244,32 @@ export function evaluateCyclePattern(
   }
 
   for (const sym of recentFlaggedSymptoms) {
-    activeRedFlags.push(`Sinyal tanda bahaya tercatat dalam 60 hari terakhir: "${sym}".`);
+    activeRedFlags.push(`Kamu mencatat tanda bahaya "${sym}" dalam 60 hari terakhir.`);
   }
 
   let overallLevel: ClinicalStatusLevel = 'normal';
   let recommendedDecision: DecisionAction = 'amati';
-  let headline = 'Pola Saat Ini Berada dalam Rentang Rujukan';
+  let headline = 'Polamu saat ini masih dalam batas normal';
   let summary =
-    'Berdasarkan parameter FIGO 2018 (frekuensi 24–38 hari, durasi ≤ 8 hari, dan keteraturan) serta catatan gejala terbaru, polamu terpantau dalam rentang normal. Teruskan pencatatan agar tren jangka panjang makin jelas.';
+    'Dari panjang siklus, lama haid, keteraturan (FIGO 2018), dan catatan gejala terbarumu, semuanya masih dalam rentang wajar. Lanjutkan mencatat ya supaya kamu makin kenal ritme tubuhmu.';
 
   if (activeRedFlags.length > 0) {
     overallLevel = 'evaluate';
     recommendedDecision = 'periksa';
-    headline = 'Ditemukan Sinyal yang Perlu Dievaluasi Tenaga Kesehatan';
+    headline = 'Ada tanda yang sebaiknya dicek ke bidan atau dokter';
     summary =
-      'Pencatatanmu memunculkan satu atau lebih indikator di luar batas rujukan klinis. Ini bukan diagnosis, melainkan sinyal penting untuk menyiapkan Kartu Konsultasi dan menjadwalkan pemeriksaan ke Puskesmas/JKN, bidan, atau dokter SpOG.';
+      'Catatanmu menunjukkan satu atau lebih tanda di luar batas normal. Ini bukan vonis atau diagnosis—cukup jadi pengingat untuk menyiapkan Kartu Konsultasi dan memeriksakan diri ke Puskesmas/JKN, bidan, atau dokter kandungan.';
   } else if (observations.length > 0 || lengths.length < 2) {
     overallLevel = 'observe';
     recommendedDecision = lengths.length < 2 ? 'amati' : 'ubah';
     headline =
       lengths.length < 2
-        ? 'Teruskan Mencatat Minimal 2–3 Siklus'
-        : 'Pola Perlu Observasi Lebih Dekat';
+        ? 'Yuk catat minimal 2–3 siklus dulu'
+        : 'Polamu perlu diamati sedikit lebih dekat';
     summary =
       lengths.length < 2
-        ? 'Tambahkan minimal 2–3 tanggal mulai haid di Riwayat Siklus agar sistem dapat menghitung selisih keteraturan pribadimu secara akurat.'
-        : 'Tidak ada tanda bahaya darurat, tetapi ada variasi di luar ambang keteraturan/ACOG. Pantau 2 siklus berikutnya sambil menjaga tidur dan stres, atau konsultasikan bila tren berlanjut.';
+        ? 'Tambahkan 1–2 tanggal mulai haid sebelumnya di Riwayat Siklus supaya kamu bisa lihat apakah jarak siklusmu sudah teratur.'
+        : 'Belum ada tanda bahaya mendesak, tapi ada geseran yang melewati batas keteraturan atau batas ACOG. Pantau 2 siklus ke depan sambil menjaga tidur dan stres, atau periksa kalau tren ini terus berulang.';
   }
 
   return {
@@ -303,22 +303,22 @@ export function detectRedFlagKeywords(text: string): string[] {
 
   const rules: Array<{ label: string; regex: RegExp }> = [
     {
-      label: 'Perdarahan berkepanjangan (> 8 hari / berminggu-minggu / berbulan)',
+      label: 'Haid berkepanjangan (lebih dari 8 hari, berminggu-minggu, atau berbulan-bulan)',
       regex:
         /((haid|mens|darah|perdarahan|durasi\s*haid).{0,25}(\b(9|[1-4][0-9])\s*hari\b|2\s*minggu|3\s*minggu|sebulan|2\s*bulan|berbulan|ga\s*berhenti|tidak\s*berhenti|belum\s*berhenti)|terus[- ]?terusan\s*(haid|mens|keluar darah))/i,
     },
     {
-      label: 'Tidak haid berkepanjangan (> 90 hari / 3 bulan+)',
+      label: 'Lama tidak haid (lebih dari 90 hari atau 3 bulan ke atas)',
       regex:
         /((tidak|ga|gak|nggak|belum)\s*(haid|mens|datang bulan).{0,25}([3-9]\s*bulan|90\s*hari|setengah tahun|setahun)|([3-9]\s*bulan|90\s*hari|setengah tahun|setahun).{0,25}(tidak|ga|gak|nggak|belum)\s*(haid|mens|datang bulan)|amenor)/i,
     },
     {
-      label: 'Flek / perdarahan antar-haid atau setelah berhubungan intim',
+      label: 'Flek di luar jadwal haid atau setelah berhubungan intim',
       regex:
         /(pascakoitus|setelah\s*(berhubungan|hb|intim|seks)|flek\s*(antar|di luar|terus|sering)|darah\s*di\s*luar\s*(haid|jadwal))/i,
     },
     {
-      label: 'Nyeri berat progresif atau pingsan / anemia berat',
+      label: 'Nyeri berat makin parah, pembalut cepat penuh, atau hampir pingsan',
       regex:
         /(pingsan|hampir\s*pingsan|nyeri\s*(sangat\s*berat|tak\s*tertahankan|makin\s*berat|progresif)|pembalut\s*(penuh|tembus).{0,15}(1|2)\s*jam|gumpalan\s*besar)/i,
     },

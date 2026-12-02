@@ -43,44 +43,44 @@ export const DEFAULT_MEAL_PLAN: MealPlanDay[] = [
   {
     day: 'Senin',
     focus: 'Zat besi & protein lokal',
-    localMenu: 'Nasi merah/putih, tumis bayam + tempe orek, ikan kembung bakar, jeruk lokal (vitamin C)',
-    movementNote: 'Jalan cepat 20 menit sore hari sesuai energi',
+    localMenu: 'Nasi merah/putih, tumis bayam, tempe orek, ikan kembung bakar, dan jeruk lokal biar penyerapan zat besinya lebih optimal.',
+    movementNote: 'Jalan cepat 20 menit sore hari kalau badan masih segar',
   },
   {
     day: 'Selasa',
-    focus: 'Serat & energi stabil',
-    localMenu: 'Gado-gado tahu telur rebus, buah pepaya, camilan kacang hijau rebus',
-    movementNote: 'Peregangan punggung & bahu 15 menit selepas kerja',
+    focus: 'Serat & kenyang lebih lama',
+    localMenu: 'Gado-gado tahu telur rebus, pepaya potong, dan camilan kacang hijau rebus.',
+    movementNote: 'Peregangan punggung dan bahu 15 menit sepulang kerja',
   },
   {
     day: 'Rabu',
     focus: 'Karbohidrat kompleks & magnesium',
-    localMenu: 'Ubi kukus / nasi, sayur bening katuk, ayam panggang rempah, pisang',
-    movementNote: 'Latihan kekuatan ringan di rumah 20 menit',
+    localMenu: 'Nasi atau ubi kukus, sayur bening katuk, ayam panggang rempah, dan pisang.',
+    movementNote: 'Latihan beban tubuh ringan di rumah 20 menit',
   },
   {
     day: 'Kamis',
-    focus: 'Hidrasi & protein nabati-hewani',
-    localMenu: 'Soto bening ayam suwir + taoge, perkedel tahu, air putih ≥ 2L',
-    movementNote: 'Jalan santai 25 menit + tidur sebelum 22.30',
+    focus: 'Hidrasi & protein harian',
+    localMenu: 'Soto bening ayam suwir dengan taoge, perkedel tahu, dan air putih minimal 2 liter.',
+    movementNote: 'Jalan santai 25 menit, usahakan tidur sebelum 22.30',
   },
   {
     day: 'Jumat',
-    focus: 'Sumber zat besi heme & folat',
-    localMenu: 'Tumis kangkung, hati ayam bumbu kunyit atau ikan tongkol, lalap tomat',
-    movementNote: 'Istirahat aktif / peregangan lembut 15 menit',
+    focus: 'Zat besi hewani & folat',
+    localMenu: 'Tumis kangkung, hati ayam bumbu kunyit atau ikan tongkol, plus lalap tomat.',
+    movementNote: 'Peregangan ringan 15 menit atau istirahat kalau lagi capek',
   },
   {
     day: 'Sabtu',
-    focus: 'Gizi seimbang & pemulihan',
-    localMenu: 'Oat pisang kayu manis, pecel sayur + telur dadar, edamame/kacang rebus',
-    movementNote: 'Olahraga pilihan yang paling dinikmati 30 menit',
+    focus: 'Makan enak & pemulihan',
+    localMenu: 'Oat pisang kayu manis, pecel sayur telur dadar, dan edamame atau kacang rebus.',
+    movementNote: 'Olahraga yang paling kamu nikmati sekitar 30 menit',
   },
   {
     day: 'Minggu',
-    focus: 'Persiapan pekan depan (meal prep)',
-    localMenu: 'Sup kacang merah + wortel + ayam, tempe kukus/panggang, buah potong',
-    movementNote: 'Relaksasi napas 10 menit & cek jadwal tidur',
+    focus: 'Siap-siap buat minggu depan',
+    localMenu: 'Sup kacang merah wortel ayam, tempe kukus atau panggang, dan buah potong.',
+    movementNote: 'Tarik napas pelan 10 menit dan rapikan jam tidur',
   },
 ];
 
@@ -95,19 +95,19 @@ export const DEFAULT_APP_STATE: AppState = {
       id: 'cyc-1',
       startDate: DEFAULT_PREV_START_2,
       periodDuration: 5,
-      notes: 'Aliran sedang, kram ringan di hari ke-1.',
+      notes: 'Aliran sedang, kram ringan di hari pertama.',
     },
     {
       id: 'cyc-2',
       startDate: DEFAULT_PREV_START_1,
       periodDuration: 6,
-      notes: 'Sedikit maju mundur 2 hari saat jadwal kerja padat.',
+      notes: 'Geser 2 hari waktu kerjaan lagi padat.',
     },
     {
       id: 'cyc-3',
       startDate: DEFAULT_LATEST_START,
       periodDuration: 6,
-      notes: 'Siklus aktif saat ini.',
+      notes: 'Siklus yang sedang berjalan.',
     },
   ],
   logs: {
@@ -182,9 +182,9 @@ export const DEFAULT_APP_STATE: AppState = {
     mealPlan: DEFAULT_MEAL_PLAN,
     script: {
       recipient: 'nakes',
-      opener: 'Dokter/Bidan, saya membawa catatan pola siklus saya selama beberapa bulan terakhir.',
-      context: 'Saya ingin memastikan apakah durasi haid dan gejala nyeri yang saya alami masih dalam rentang normal.',
-      ask: 'Langkah pemeriksaan awal apa yang paling disarankan, dan tanda apa yang perlu saya pantau di rumah?',
+      opener: 'Dokter/Bidan, saya bawa catatan jadwal haid saya beberapa bulan terakhir.',
+      context: 'Saya ingin memastikan apakah lama haid dan kram yang saya rasa masih wajar atau perlu diperiksa lebih lanjut.',
+      ask: 'Pemeriksaan awal apa yang perlu saya jalani, dan gejala apa yang harus saya pantau di rumah?',
     },
     selectedLifeStageTrack: 'track-a',
     factCheckAnswers: {},
@@ -192,21 +192,21 @@ export const DEFAULT_APP_STATE: AppState = {
     fiqhCompleted: false,
   },
   consultationCard: {
-    mainConcern: 'Ingin memastikan apakah variasi panjang siklus dan gejala menjelang haid saya masih dalam rentang rujukan.',
-    durationContext: 'Diamati selama 3 siklus terakhir.',
+    mainConcern: 'Ingin memastikan apakah siklus saya yang kadang maju-mundur dan gejala menjelang haid masih tergolong normal.',
+    durationContext: 'Sudah saya catat selama 3 siklus terakhir.',
     questions: [
-      'Apakah pola panjang siklus dan durasi haid saya saat ini tergolong dalam rentang normal klinis?',
-      'Apakah saya perlu pemeriksaan tambahan (seperti USG atau cek Hb/zat besi) berdasarkan gejala ini?',
-      'Pilihan perawatan atau penyesuaian gaya hidup apa yang paling realistis dan berbasis bukti untuk kondisi saya?',
+      'Apakah panjang siklus dan lama haid saya sekarang masih dalam batas normal?',
+      'Apakah saya perlu cek tambahan seperti USG atau tes Hb/zat besi dari gejala ini?',
+      'Langkah perawatan atau penyesuaian pola hidup apa yang paling realistis buat saya?',
     ],
     preferredFacility: 'puskesmas-jkn',
-    companionPlan: 'Berencana berangkat bersama teman/keluarga atau mencatat hasil konsultasi langsung di ponsel.',
+    companionPlan: 'Berencana ditemani saudara/teman, lalu mencatat penjelasan dokter langsung di HP.',
   },
   anonymousQuestions: [
     {
       id: 'aq-demo-1',
       weekTheme: 'Pekan 1 · Know Your Normal',
-      question: 'Siklus saya selalu 36–37 hari tapi konsisten setiap bulan. Apakah ini termasuk tidak normal karena di atas 35 hari?',
+      question: 'Kak, siklusku selalu 36–37 hari tapi rutin tiap bulan. Itu masih normal nggak ya soalnya sering dengar batasnya 35 hari?',
       isPrivate: false,
       createdAt: offsetDateStr(TODAY_STR, -2),
       triggeredRedFlags: [],
@@ -214,8 +214,8 @@ export const DEFAULT_APP_STATE: AppState = {
     },
     {
       id: 'aq-demo-2',
-      weekTheme: 'Pekan 3 · Red Flags & Care',
-      question: 'Saya belum pernah periksa ke dokter kandungan karena takut langsung diperiksa yang menyakitkan. Apa yang biasanya terjadi di konsultasi pertama?',
+      weekTheme: 'Pekan 3 · Tanda Bahaya & Persiapan Periksa',
+      question: 'Jujur aku belum pernah periksa ke dokter kandungan karena takut langsung diperiksa yang sakit. Biasanya di kunjungan pertama ngapain aja sih?',
       isPrivate: true,
       createdAt: offsetDateStr(TODAY_STR, -1),
       triggeredRedFlags: [],
@@ -223,7 +223,7 @@ export const DEFAULT_APP_STATE: AppState = {
     },
   ],
   habitPlan: {
-    goal30Days: 'Mencatat hari pertama haid, durasi perdarahan, dan 1 gejala utama minimal selama 1 siklus penuh tanpa melewatkan tanda bahaya.',
+    goal30Days: 'Catat tanggal hari pertama haid, berapa hari darah keluar, dan 1 keluhan utama minimal selama 1 siklus penuh.',
     buddyName: '',
     checkedDays: [offsetDateStr(TODAY_STR, -2), offsetDateStr(TODAY_STR, -1), TODAY_STR],
   },
@@ -234,78 +234,78 @@ export const PHASE_CONTENT: Record<PhaseKey, PhaseContent> = {
   menstrual: {
     key: 'menstrual',
     shortName: 'Menstrual',
-    badge: 'Fase Menstrual · Peluruhan Endometrium',
+    badge: 'Fase Menstrual · Masa Haid',
     quote:
-      '"Catat hari pertama darah keluar sebagai Hari ke-1, amati durasi dan kenyamanan tubuhmu tanpa menghakimi."',
+      '"Catat hari pertama darah keluar penuh sebagai Hari ke-1, lalu perhatikan berapa hari berlangsung dan bagaimana rasanya di badan."',
     summary:
-      'Lapisan rahim meluruh saat kadar estrogen dan progesteron turun. Menurut rujukan FIGO 2018, durasi haid normal adalah ≤ 8 hari (ACOG menyarankan evaluasi bila > 7 hari). Catat volume aliran dan skala nyeri untuk mengenali polamu sendiri.',
+      'Saat estrogen dan progesteron turun, dinding rahim meluruh menjadi darah haid. Rujukan FIGO 2018 menetapkan lama haid normal sampai 8 hari (ACOG menyarankan cek bila lebih dari 7 hari). Catat derasnya aliran dan nyerinya supaya kamu tahu pola normalmu sendiri.',
     activity:
-      'Tidak ada larangan mutlak berolahraga saat haid. Riset McNulty dkk. (2020) menunjukkan efek fase pada performa bersifat trivial—sesuaikan intensitas dengan tingkat energi dan nyeri personalmu hari ini (mulai dari istirahat hingga gerak ringan/sedang).',
+      'Boleh banget tetap bergerak saat haid kalau badanmu kuat. Tinjauan McNulty dkk. (2020) menunjukkan perubahan fase tidak banyak memengaruhi performa olahraga, jadi ikuti saja tenaga dan kenyamananmu hari ini, mau istirahat atau jalan santai sama-sama sah.',
     nutrition:
-      'Utamakan gizi seimbang berbasis bahan lokal kaya zat besi (bayam, hati ayam, ikan kembung, tempe, kacang hijau) disertai vitamin C. Kompres hangat atau obat pereda nyeri sesuai anjuran medis membantu dismenore primer (AFP 2021).',
+      'Makan teratur dengan lauk kaya zat besi yang gampang dicari, seperti bayam, hati ayam, ikan kembung, tempe, atau kacang hijau, ditambah buah bervitamin C. Kompres hangat atau obat pereda nyeri sesuai anjuran medis juga terbukti membantu kram haid primer (AFP 2021).',
     reflection:
-      'Beri tanda pada hari ini: apakah kram masih dapat diatasi atau justru makin berat dari bulan ke bulan? Nyeri progresif adalah sinyal untuk menyiapkan Kartu Konsultasi.',
+      'Tanyakan ke diri sendiri: kram bulan ini masih bisa diredakan, atau justru makin parah tiap bulan? Kalau nyeri terus memburuk, siapkan Kartu Konsultasi untuk cek ke bidan atau dokter.',
     evidenceNote:
-      'Rujukan: FIGO 2018 (durasi ≤ 8 hari); AFP 2021 (kompres hangat, gerak & NSAID lini pertama untuk dismenore primer); McNulty 2020 (gerak sesuai energi personal).',
+      'Sumber: FIGO 2018 (durasi ≤ 8 hari); AFP 2021 (kompres hangat, gerak, NSAID lini pertama); McNulty 2020 (gerak ikut energi pribadi).',
     spiritual:
-      'Perspektif spiritual (opsional): Selama masa haid, rutinitas ibadah dapat disesuaikan dengan dzikir, doa, dan menyimak kajian. Bila perdarahan melampaui 8 hari, tetap jadwalkan evaluasi medis meski dalam fikih batas maksimal haid mencapai 15 hari.',
+      'Catatan fikih (opsional): Selama haid, kamu bisa mengisi jeda ibadah dengan dzikir, doa, atau menyimak kajian. Perlu diingat juga, meski batas haid dalam fikih sampai 15 hari, secara medis darah lebih dari 8 hari sudah perlu diperiksa.',
   },
   follicular: {
     key: 'follicular',
     shortName: 'Follicular',
-    badge: 'Fase Follicular · Pematangan Folikel',
+    badge: 'Fase Follicular · Usai Haid',
     quote:
-      '"Fase ketika kadar estrogen mulai naik kembali; momen yang baik untuk membangun kebiasaan pencatatan yang konsisten."',
+      '"Haid baru selesai dan estrogen mulai naik pelan. Waktu yang pas buat mengecek ulang catatan haidmu kemarin."',
     summary:
-      'Setelah perdarahan berhenti, hormon FSH merangsang pematangan folikel dan kadar estrogen meningkat bertahap. Panjang fase folikular inilah yang paling banyak menentukan mengapa panjang siklus tiap perempuan bisa bervariasi antara 24–38 hari.',
+      'Setelah darah berhenti, tubuh mulai mematangkan sel telur baru dan kadar estrogen naik perlahan. Panjang fase inilah yang paling sering bikin siklus tiap perempuan berbeda-beda, dari 24 sampai 38 hari.',
     activity:
-      'Banyak perempuan merasa energi lebih stabil di fase ini, tetapi variasi individu sangat wajar. Jadwalkan aktivitas atau olahraga rutin sesuai waktu luang dan stamina harianmu—bukan karena aturan ketat fase.',
+      'Banyak yang mulai merasa lebih segar di fase ini, walau tiap orang bisa beda. Susun jadwal olahraga dan kerja ikut waktumu yang realistis, tidak perlu memaksakan aturan ketat per fase.',
     nutrition:
-      'Fokus pada piring gizi seimbang dengan protein hewani/nabati lokal (telur, ikan, tahu, tempe), sayuran beragam, dan hidrasi cukup. Tidak wajib mengonsumsi suplemen mahal atau diet ekstrem.',
+      'Cukup makan piring gizi seimbang dengan protein lokal (telur, ikan, tahu, tempe), sayur beragam, dan cukup minum. Kamu tidak wajib beli suplemen mahal atau ikut diet ekstrem.',
     reflection:
-      'Evaluasi catatan haidmu yang baru selesai: berapa hari total durasinya, dan apakah ada flek di luar jadwal? Data sederhana ini sangat bernilai bagi dirimu dan tenaga kesehatan.',
+      'Lihat lagi catatan haid kemarin: total berapa hari darah keluar, dan sempat ada flek di luar jadwal nggak? Data sederhana ini sangat berguna kalau suatu hari kamu perlu konsultasi.',
     evidenceNote:
-      'Rujukan: Bull et al. 2019 (variasi panjang siklus terutama dipengaruhi fase folikular); McNulty 2020 (tidak ada protokol olahraga kaku per fase).',
+      'Sumber: Bull dkk. 2019 (variasi panjang siklus banyak dipengaruhi fase folikular); McNulty 2020 (tidak ada protokol olahraga kaku per fase).',
     spiritual:
-      'Perspektif spiritual (opsional): Masa suci untuk menata kembali ritme ibadah harian dengan tenang dan terukur.',
+      'Catatan fikih (opsional): Masa suci untuk menata kembali rutinitas salat dan ibadah harian dengan tenang.',
   },
   ovulatory: {
     key: 'ovulatory',
     shortName: 'Ovulatory',
-    badge: 'Fase Ovulatory · Pelepasan Sel Telur',
+    badge: 'Fase Ovulatory · Masa Subur',
     quote:
-      '"Ovulasi tidak selalu terjadi di Hari ke-14—tubuhmu mengikuti ritme siklus pribadimu sendiri."',
+      '"Ovulasi nggak selalu jatuh di Hari ke-14. Tubuhmu punya jadwalnya sendiri."',
     summary:
-      'Lonjakan hormon LH memicu pelepasan sel telur, umumnya sekitar 12–16 hari sebelum haid berikutnya dimulai (bukan selalu Hari ke-14). Lendir serviks biasanya tampak lebih jernih dan elastis sebagai variasi fisiologis yang normal.',
+      'Lonjakan hormon LH memicu pelepasan sel telur, biasanya sekitar 12–16 hari sebelum haid berikutnya datang (jadi bukan selalu Hari ke-14). Cairan serviks biasanya terasa lebih jernih dan lentur; itu tanda alami yang wajar.',
     activity:
-      'Lanjutkan rutinitas kerja dan olahraga sesuai kapasitas energimu. Bila muncul nyeri singkat di satu sisi perut bawah (mittelschmerz), umumnya ringan dan singkat; namun nyeri hebat atau perdarahan antar-haid tetap perlu dievaluasi.',
+      'Lanjutkan aktivitas dan olahraga seperti biasa sesuai energimu. Kadang muncul nyeri ringan sebentar di salah satu sisi perut bawah, tapi kalau nyerinya tajam sekali atau keluar darah di tengah siklus, sebaiknya tetap dicek.',
     nutrition:
-      'Pertahankan pola makan teratur, cukup serat, dan air putih. Waspadai klaim diet ekstrem (seperti puasa ketat per fase) karena bukti ilmiahnya pada hormon reproduksi perempuan masih sangat terbatas (Jirapak 2026).',
+      'Jaga jam makan tetap teratur, cukup serat, dan banyak minum air putih. Hati-hati dengan tren puasa ekstrem yang diatur per fase karena bukti ilmiahnya pada hormon perempuan masih sangat terbatas (Jirapak 2026).',
     reflection:
-      'Perhatikan sinyal alami tubuh seperti perubahan cairan serviks atau energi harian. Bagi yang sedang merencanakan atau menunda kehamilan, pelajari efektivitas metode KB berbasis bukti di Modul 6.',
+      'Kenali sinyal tubuhmu tanpa panik. Kalau kamu sedang merencanakan kehamilan atau justru ingin menundanya, cek data efektivitas KB yang jujur di Modul 6.',
     evidenceNote:
-      'Rujukan: Bull et al. 2019 (waktu ovulasi bervariasi sesuai panjang siklus); Jirapak et al. 2026 (dampak TRE/IF pada hormon reproduksi belum jelas).',
+      'Sumber: Bull dkk. 2019 (hari ovulasi mengikuti panjang siklus); Jirapak dkk. 2026 (dampak intermittent fasting pada hormon reproduksi belum jelas).',
     spiritual:
-      'Perspektif spiritual (opsional): Manfaatkan kejernihan energi untuk merawat diri (Mamayu Hayuning Pribadi) dan saling menguatkan sesama (Sasama).',
+      'Catatan fikih (opsional): Jaga ritme baik untuk diri sendiri dan saling menguatkan sesama perempuan di sekitarmu.',
   },
   luteal: {
     key: 'luteal',
     shortName: 'Luteal',
-    badge: 'Fase Luteal · Menjelang Haid Berikutnya',
+    badge: 'Fase Luteal · Menjelang Haid',
     quote:
-      '"Perubahan emosi atau rasa lelah menjelang haid bukan berarti kamu lemah atau \'salah\'—pahami batas wajarnya."',
+      '"Kalau kamu gampang capek, lapar, atau lebih sensitif menjelang haid, kamu nggak lemah. Yang penting kita tahu batas wajarnya."',
     summary:
-      'Progesteron meningkat setelah ovulasi lalu turun menjelang haid berikutnya bila tidak terjadi pembuahan. Sebagian perempuan mengalami gejala PMS (mood swing, craving, kembung, lelah). Stres berkepanjangan dapat berasosiasi dengan gejala yang lebih terasa (Bencker 2025).',
+      'Setelah ovulasi, progesteron naik lalu turun menjelang haid berikutnya bila tidak ada kehamilan. Wajar kalau muncul mood swing, craving, kembung, atau badan cepat lelah. Stres harian juga bisa membuat gejala ini terasa lebih berat (Bencker 2025).',
     activity:
-      'Lindungi waktu tidur dan kurangi beban komitmen yang tidak mendesak. Pilih aktivitas fisik yang membantu melepas ketegangan tanpa memicu kelelahan berlebih.',
+      'Jaga jam tidur dan kurangi agenda yang tidak mendesak. Pilih gerak ringan yang membantu kepala lebih lega tanpa bikin badan makin habis tenaganya.',
     nutrition:
-      'Makan teratur dengan karbohidrat kompleks lokal (ubi, nasi, oat, kentang), protein, serta batasi kafein berlebih bila memicu cemas atau sulit tidur. Makan cukup membantu meredakan craving tanpa rasa bersalah.',
+      'Makan teratur dengan karbohidrat yang bikin kenyang lama (nasi, ubi, kentang, oat) dan protein biar gula darah stabil. Kalau kopi bikin jantung berdebar atau makin cemas menjelang haid, coba kurangi dulu.',
     reflection:
-      'Bedakan PMS ringan yang masih terkendali dengan gejala emosional berat yang mengganggu fungsi kerja/relasi (kemungkinan PMDD yang hanya dapat didiagnosis oleh dokter/psikolog). Latih kalimat pembuka untuk meminta dukungan di Modul 5.',
+      'Coba bedakan PMS yang masih bisa diatasi dengan perubahan emosi ekstrem yang sampai mengganggu kerja atau hubungan tiap bulan. Jangan mendiagnosis PMDD sendiri; ajak ngobrol psikolog atau dokter, lalu pakai bantuan skrip di Modul 5.',
     evidenceNote:
-      'Rujukan: Bencker et al. 2025 (asosiasi stres dan gejala pramenstruasi); Poitras et al. (asosiasi stres psikologis dengan ketidakteraturan siklus).',
+      'Sumber: Bencker dkk. 2025 (kaitan stres dan gejala pramenstruasi); Poitras dkk. (kaitan stres dengan siklus tidak teratur).',
     spiritual:
-      'Perspektif spiritual (opsional): Jaga kelapangan hati, beristirahat tanpa rasa bersalah, dan minta bantuan tenaga profesional bila beban emosi terasa berat.',
+      'Catatan fikih (opsional): Beri izin pada diri sendiri untuk pelan-pelan, istirahat tanpa rasa bersalah, dan minta dukungan saat butuh.',
   },
 };
 
@@ -357,46 +357,46 @@ export const QUIZ_ITEMS: QuizItem[] = [
   {
     id: 'q1',
     statement:
-      '"Siklus menstruasi yang normal harus selalu tepat 28 hari setiap bulan."',
+      '"Siklus haid yang sehat wajib tepat 28 hari setiap bulan."',
     isFact: false,
     explanation:
-      'Mitos. Studi >600.000 siklus (Bull dkk., 2019) menemukan hanya 13% siklus yang tepat 28 hari dengan rata-rata 29,3 hari. Rujukan klinis FIGO 2018 menetapkan rentang normal 24–38 hari (sementara ACOG dewasa memakai 21–35 hari).',
-    source: 'FIGO 2018 · ACOG 2015 · Bull et al. 2019',
+      'Mitos. Dari lebih dari 600.000 siklus yang diteliti Bull dkk. (2019), cuma 13% yang tepat 28 hari dengan rata-rata 29,3 hari. Pedoman FIGO 2018 memakai batas normal 24–38 hari, sementara ACOG dewasa memakai 21–35 hari.',
+    source: 'FIGO 2018 · ACOG 2015 · Bull dkk. 2019',
   },
   {
     id: 'q2',
     statement:
-      '"Panjang siklus 36 hari yang konsisten setiap bulan masih termasuk dalam rentang normal menurut rujukan FIGO 2018."',
+      '"Siklus 36 hari yang rutin setiap bulan masih tergolong normal menurut rujukan FIGO 2018."',
     isFact: true,
     explanation:
-      'Fakta. FIGO 2018 menetapkan rentang frekuensi normal 24–38 hari. Itulah mengapa kurikulum ini menampilkan FIGO (24–38 hari) dan ACOG dewasa (21–35 hari) secara transparan—bukan hanya satu angka kaku.',
-    source: 'Munro et al. · FIGO 2018',
+      'Fakta. FIGO 2018 menetapkan rentang normal 24–38 hari. Karena batas tiap lembaga bisa sedikit berbeda (ACOG dewasa memakai 21–35 hari), kita selalu tampilkan keduanya supaya kamu nggak langsung panik.',
+    source: 'Munro dkk. · FIGO 2018',
   },
   {
     id: 'q3',
     statement:
-      '"Semua keluhan siklus yang maju-mundur pasti disebabkan \'hormon berantakan\' dan cukup diatasi dengan suplemen atau diet detoks."',
+      '"Kalau haid maju-mundur, penyebabnya pasti \'hormon berantakan\' dan cukup minum suplemen atau detoks."',
     isFact: false,
     explanation:
-      'Mitos. Istilah "hormon berantakan" terlalu umum. Perubahan siklus bisa berkaitan dengan stres, pola tidur, perubahan berat badan, efek KB, hingga kondisi medis (seperti gangguan tiroid, PMOS, atau polip) yang memerlukan evaluasi tenaga kesehatan.',
-    source: 'ACOG 2015 · Poitras et al. · AFP 2019',
+      'Mitos. Istilah "hormon berantakan" terlalu samar. Siklus bisa berubah karena stres, kurang tidur, perubahan berat badan, efek KB, sampai kondisi medis (seperti tiroid, PMOS, atau polip) yang perlu dicek tenaga kesehatan.',
+    source: 'ACOG 2015 · Poitras dkk. · AFP 2019',
   },
   {
     id: 'q4',
     statement:
-      '"Perempuan wajib mengikuti aturan olahraga berat/ringan yang kaku berdasarkan 4 fase siklus agar hormon tidak rusak."',
+      '"Perempuan harus ikut aturan olahraga berat atau ringan yang kaku sesuai 4 fase siklus biar hormon nggak rusak."',
     isFact: false,
     explanation:
-      'Mitos. Tinjauan sistematis & meta-analisis McNulty dkk. (2020) menunjukkan dampak fase siklus terhadap performa olahraga bersifat trivial dengan kualitas bukti rendah. Panduan terbaik adalah menyesuaikan intensitas dengan energi dan kenyamanan personal.',
-    source: 'McNulty et al., Sports Med 2020',
+      'Mitos. Tinjauan McNulty dkk. (2020) menunjukkan dampak fase siklus pada performa olahraga sangat kecil dan buktinya masih lemah. Patokan paling sehat tetap energi dan rasa nyaman badanmu sendiri.',
+    source: 'McNulty dkk., Sports Med 2020',
   },
   {
     id: 'q5',
     statement:
-      '"Perdarahan haid lebih dari 8 hari, jeda tanpa haid >90 hari, atau flek di antara siklus merupakan tanda bahaya yang perlu dievaluasi tenaga kesehatan."',
+      '"Haid lebih dari 8 hari, tidak haid lebih dari 90 hari, atau flek di luar jadwal haid termasuk tanda bahaya yang perlu diperiksa."',
     isFact: true,
     explanation:
-      'Fakta. Menurut FIGO 2018, ACOG 2015, dan panduan NHS Scotland, durasi >8 hari, jeda ≥90 hari, perdarahan antar-haid/pascakoitus, serta nyeri progresif berat perlu diperiksa ke bidan atau dokter—bukan sekadar ditunggu.',
+      'Fakta. Menurut FIGO 2018, ACOG 2015, dan NHS Scotland, darah keluar >8 hari, jeda >90 hari, flek antar-haid/setelah berhubungan, serta nyeri yang makin parah tiap bulan perlu dicek ke bidan atau dokter, jangan dibiarkan.',
     source: 'FIGO 2018 · AFP 2019 · NHS Scotland',
   },
 ];
@@ -404,109 +404,108 @@ export const QUIZ_ITEMS: QuizItem[] = [
 export const FIQH_NODES: Record<string, FiqhNode> = {
   start: {
     stepNumber: 1,
-    stepLabel: 'Langkah 1 dari 3 · Durasi Akumulatif Darah',
+    stepLabel: 'Langkah 1 dari 3 · Total Lama Darah Keluar',
     question:
-      'Berapa lama total durasi darah keluar (dihitung secara akumulatif sejak pertama kali terlihat)?',
+      'Kalau dijumlahkan sejak pertama kali terlihat, berapa lama darah keluar?',
     options: [
       {
         title: 'Kurang dari 24 jam',
-        desc: 'Misalnya hanya berupa flek atau bercak darah selama beberapa jam lalu berhenti total.',
+        desc: 'Cuma berupa flek atau bercak beberapa jam lalu berhenti total.',
         next: 'res_istihadhah_short',
       },
       {
-        title: 'Minimal 24 jam atau lebih',
-        desc: 'Darah keluar terus-menerus maupun terputus-putus dengan total durasi mencapai 24 jam atau lebih.',
+        title: '24 jam atau lebih',
+        desc: 'Darah keluar terus-menerus atau putus-putus, tapi kalau dijumlah mencapai 24 jam atau lebih.',
         next: 'step_range',
       },
     ],
   },
   step_range: {
     stepNumber: 2,
-    stepLabel: 'Langkah 2 dari 3 · Rentang Waktu Keluarnya Darah',
+    stepLabel: 'Langkah 2 dari 3 · Rentang Hari Keluarnya Darah',
     question:
-      'Bagaimana total rentang waktu keluarnya darah tersebut sejak hari pertama darah muncul?',
+      'Dihitung dari hari pertama darah muncul sampai berhenti, berapa hari total rentang waktunya?',
     options: [
       {
         title: 'Masih dalam 15 hari 15 malam',
-        desc: 'Darah berhenti sebelum atau tepat pada hari ke-15, dan didahului masa suci minimal 15 hari.',
+        desc: 'Darah berhenti sebelum atau tepat di hari ke-15, dan sebelumnya sudah suci minimal 15 hari.',
         next: 'res_haid_normal',
       },
       {
         title: 'Lebih dari 15 hari 15 malam',
-        desc: 'Darah masih terus keluar melewati batas maksimal masa haid 15 hari 15 malam.',
+        desc: 'Darah masih terus keluar melewati batas maksimal haid 15 hari 15 malam.',
         next: 'step_pattern',
       },
     ],
   },
   step_pattern: {
     stepNumber: 3,
-    stepLabel: 'Langkah 3 dari 3 · Pola Siklus Sebelumnya',
+    stepLabel: 'Langkah 3 dari 3 · Kebiasaan Haid Sebelumnya',
     question:
-      'Karena darah keluar melebihi 15 hari 15 malam, bagaimana pola siklus haidmu pada bulan-bulan sebelumnya?',
+      'Karena darah keluar lewat 15 hari 15 malam, bagaimana kebiasaan haidmu di bulan-bulan sebelumnya?',
     options: [
       {
-        title: "Memiliki kebiasaan siklus teratur (Mu'tadah)",
-        desc: 'Saya mengetahui kebiasaan lama durasi haid saya (misalnya biasanya haid 6 atau 7 hari).',
+        title: "Punya kebiasaan haid yang jelas (Mu'tadah)",
+        desc: 'Kamu tahu lama haidmu biasanya berapa hari (misalnya rutin 6 atau 7 hari).',
         next: 'res_mutadah',
       },
       {
-        title: "Baru pertama kali mengalami / tidak menentu (Mubtadi'ah)",
-        desc: 'Ini adalah haid pertama saya atau belum memiliki pola durasi kebiasaan yang tetap.',
+        title: "Baru pertama kali / belum ada pola tetap (Mubtadi'ah)",
+        desc: 'Ini haid pertama atau selama ini lamanya belum pernah menentu.',
         next: 'res_mubtadiah',
       },
     ],
   },
   res_istihadhah_short: {
     isResult: true,
-    statusBadge: 'Perspektif Fikih: Darah Istihadhah (Bukan Haid)',
+    statusBadge: 'Fikih: Darah Istihadhah (Bukan Haid)',
     statusTone: 'sage',
     headline: 'Tetap Wajib Salat & Puasa Seperti Biasa',
     guidance: [
-      'Karena total durasi keluarnya darah kurang dari batas minimal haid (24 jam dalam rentang 15 hari), darah tersebut dihukumi sebagai darah istihadhah.',
-      'Bersihkan area kemaluan sebelum berwudu, gunakan pembalut/pantyliner bersih, lalu berwudu setiap kali masuk waktu salat fardu.',
-      'Tidak perlu mandi wajib (ghusl) setelah bercak darah tersebut berhenti.',
+      'Karena total lama darah keluar kurang dari 24 jam, secara fikih darah ini dihukumi istihadhah (bukan haid).',
+      'Bersihkan area kemaluan sebelum wudu, pakai pembalut atau pantyliner bersih, lalu berwudu setiap kali masuk waktu salat wajib.',
+      'Tidak perlu mandi wajib setelah bercaknya berhenti.',
     ],
     clinicalNote:
-      'Catatan Keselamatan Klinis: Bila bercak/flek ini terjadi di antara dua jadwal haid atau setelah berhubungan intim, panduan klinis (NHS Scotland) tetap menyarankan evaluasi ke bidan atau dokter untuk mengetahui penyebabnya.',
+      'Catatan Medis: Kalau bercak ini muncul di tengah siklus (di luar jadwal haid) atau setelah berhubungan intim, tetap jadwalkan cek ke bidan atau dokter untuk mencari tahu penyebabnya (NHS Scotland).',
   },
   res_haid_normal: {
     isResult: true,
-    statusBadge: 'Perspektif Fikih: Darah Haid',
+    statusBadge: 'Fikih: Darah Haid',
     statusTone: 'burgundy',
-    headline: 'Tidak Diperbolehkan Salat & Puasa Selama Masa Haid',
+    headline: 'Tidak Salat & Puasa Selama Masa Haid',
     guidance: [
-      'Darah memenuhi syarat minimal 24 jam akumulatif, berada dalam rentang maksimal 15 hari 15 malam, serta didahului masa suci minimal 15 hari.',
-      'Selama darah masih keluar, gugur kewajiban salat (tidak perlu di-qadha) dan haram berpuasa (wajib di-qadha di hari lain).',
-      'Apabila darah telah berhenti total dan terlihat tanda suci (cairan putih jernih atau kapas kering), segera mandi wajib (ghusl) untuk kembali menunaikan salat.',
+      'Darah memenuhi syarat minimal 24 jam, masih di dalam batas 15 hari 15 malam, dan didahului masa suci minimal 15 hari.',
+      'Selama darah masih keluar, kamu tidak salat (tidak perlu diganti) dan tidak berpuasa (puasa wajib diganti di hari lain).',
+      'Begitu darah berhenti total dan muncul tanda suci (cairan putih jernih atau kapas bersih), segera mandi wajib untuk kembali salat.',
     ],
     clinicalNote:
-      'Catatan Keselamatan Klinis: Secara fikih batas maksimal haid adalah 15 hari, namun secara medis (FIGO 2018) perdarahan > 8 hari sudah tergolong berkepanjangan. Jika darah terus keluar melewati hari ke-8, tetap jadwalkan pemeriksaan ke Puskesmas/bidan/SpOG.',
+      'Catatan Medis: Di fikih batas maksimal haid memang 15 hari, tapi secara medis (FIGO 2018) darah yang keluar lebih dari 8 hari sudah dianggap terlalu lama. Kalau lewat hari ke-8 masih terus keluar, jangan tunggu hari ke-15—segera cek ke Puskesmas, bidan, atau SpOG.',
   },
   res_mutadah: {
     isResult: true,
-    statusBadge: "Perspektif Fikih: Haid + Istihadhah (Mu'tadah)",
+    statusBadge: "Fikih: Haid + Istihadhah (Mu'tadah)",
     statusTone: 'burgundy',
-    headline:
-      'Dikembalikan pada Kebiasaan Lama + Mandi Wajib Setelah Hari ke-15',
+    headline: 'Ikuti Kebiasaan Lama + Mandi Wajib Setelah Hari ke-15',
     guidance: [
-      'Hari-hari awal sesuai kebiasaan siklus lamamu (misal hari ke-1 hingga ke-7) ditetapkan sebagai masa haid.',
-      'Hari ke-8 hingga seterusnya dihukumi sebagai darah istihadhah.',
-      'Setelah melewati batas 15 hari, segera mandi wajib (ghusl), laksanakan salat dengan berwudu tiap masuk waktu, serta meng-qadha salat yang tertinggal pada hari-hari istihadhah.',
+      'Hari-hari awal sesuai kebiasaan haidmu (misalnya hari ke-1 sampai ke-7) dihitung sebagai masa haid.',
+      'Mulai hari ke-8 dan seterusnya dihitung sebagai darah istihadhah.',
+      'Setelah melewati hari ke-15, segera mandi wajib, salat dengan berwudu tiap masuk waktu, dan ganti (qadha) salat yang sempat terlewat pada hari-hari istihadhah.',
     ],
     clinicalNote:
-      'Tanda Bahaya Medis: Perdarahan > 15 hari tergolong perdarahan uterus abnormal berkepanjangan (FIGO > 8 hari). Segera buat Kartu Konsultasi dan periksakan diri ke tenaga kesehatan (Puskesmas/JKN, Bidan, atau dokter SpOG).',
+      'Tanda Bahaya Medis: Perdarahan lewat 15 hari jauh melewati batas aman FIGO (≤ 8 hari). Segera siapkan Kartu Konsultasi dan periksakan ke Puskesmas/JKN, bidan, atau dokter SpOG.',
   },
   res_mubtadiah: {
     isResult: true,
-    statusBadge: "Perspektif Fikih: Haid + Istihadhah (Mubtadi'ah)",
+    statusBadge: "Fikih: Haid + Istihadhah (Mubtadi'ah)",
     statusTone: 'sage',
-    headline: 'Menggunakan Kaidah Tamyiz (Pembedaan Ciri Darah)',
+    headline: 'Gunakan Kaidah Tamyiz (Membedakan Ciri Darah)',
     guidance: [
-      'Jika dapat membedakan sifat darah (Tamyiz): darah yang berwarna gelap/hitam dan kental dihukumi haid (selama tidak lebih dari 15 hari), sedangkan darah encer/merah muda dihukumi istihadhah.',
-      'Jika seluruh darah memiliki warna dan sifat yang sama (tidak dapat dibedakan), maka masa haid ditetapkan selama 6 atau 7 hari (mengikuti kebiasaan umum wanita), dan selebihnya dihukumi istihadhah.',
-      'Setelah melewati hari ke-15, wajib mandi besar dan menjaga wudu setiap kali hendak menunaikan salat.',
+      'Kalau kamu bisa membedakan ciri darahnya (Tamyiz): darah yang gelap/hitam dan kental dihitung haid (selama tidak lebih dari 15 hari), sedangkan darah encer/merah muda dihitung istihadhah.',
+      'Kalau warna dan sifat darahnya sama semua, masa haid ditetapkan 6 atau 7 hari (mengikuti kebiasaan umum perempuan), sisanya istihadhah.',
+      'Lewat hari ke-15, wajib mandi besar dan berwudu tiap masuk waktu salat.',
     ],
     clinicalNote:
-      'Tanda Bahaya Medis: Perdarahan > 15 hari tetap memerlukan evaluasi medis segera untuk mencegah anemia dan memeriksa penyebab klinisnya.',
+      'Tanda Bahaya Medis: Perdarahan lewat 15 hari tetap perlu segera diperiksa ke tenaga medis supaya penyebabnya jelas dan kamu tidak jatuh ke anemia.',
   },
 };
