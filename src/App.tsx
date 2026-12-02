@@ -52,6 +52,7 @@ interface ToastItem {
   message: string;
   actionLabel?: string;
   onAction?: () => void;
+  closing?: boolean;
 }
 
 function normalizeSymptoms(symptoms: unknown): string[] {
@@ -192,7 +193,12 @@ export default function App() {
   );
 
   const dismissToast = (id: number) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
+    setToasts((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, closing: true } : t))
+    );
+    window.setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 240);
   };
 
   const showToast = (
@@ -757,8 +763,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Live Toast Region */}
+    <div className="min-h-[100dvh] flex flex-col">
+      {/* Live Toast Region (Sonner-calibrated CSS transitions + symmetric bottom enter/exit) */}
       <div
         aria-live="polite"
         aria-atomic="true"
@@ -768,7 +774,8 @@ export default function App() {
           <div
             key={toast.id}
             role="status"
-            className="pointer-events-auto bg-ink-primary text-[#FFFDFC] px-4 py-3 rounded-[14px] border border-white/15 text-xs sm:text-sm flex items-center justify-between gap-3 panel-enter"
+            data-closing={Boolean(toast.closing)}
+            className="toast-item pointer-events-auto bg-ink-primary text-[#FFFDFC] px-4 py-3 rounded-[14px] border border-white/15 text-xs sm:text-sm flex items-center justify-between gap-3"
           >
             <span>{toast.message}</span>
             {toast.actionLabel && toast.onAction && (

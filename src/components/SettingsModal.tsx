@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { RotateCcw, Shield, X } from 'lucide-react';
 import { AgeGroup, CycleSettings } from '../types/lms';
 import { validateCycleSettings } from '../utils/cycleLogic';
@@ -24,6 +24,9 @@ export function SettingsModal({
   onSave,
   onResetAllData,
 }: SettingsModalProps) {
+  const [rendered, setRendered] = useState(isOpen);
+  const [closing, setClosing] = useState(false);
+
   const [userName, setUserName] = useState(initialSettings.userName);
   const [ageGroup, setAgeGroup] = useState<AgeGroup>(initialSettings.ageGroup);
   const [lastPeriodStart, setLastPeriodStart] = useState(
@@ -38,32 +41,64 @@ export function SettingsModal({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const closeTimerRef = useRef<number | null>(null);
+  const initialRef = useRef(initialSettings);
+  initialRef.current = initialSettings;
+
+  const requestClose = useCallback(() => {
+    onClose();
+  }, [onClose]);
 
   useEffect(() => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+
     if (isOpen) {
-      setUserName(initialSettings.userName);
-      setAgeGroup(initialSettings.ageGroup);
-      setLastPeriodStart(initialSettings.lastPeriodStart);
-      setPeriodDuration(String(initialSettings.periodDuration));
-      setCycleLength(String(initialSettings.cycleLength));
+      const init = initialRef.current;
+      setRendered(true);
+      setClosing(false);
+      setUserName(init.userName);
+      setAgeGroup(init.ageGroup);
+      setLastPeriodStart(init.lastPeriodStart);
+      setPeriodDuration(String(init.periodDuration));
+      setCycleLength(String(init.cycleLength));
       setErrorMsg(null);
       setConfirmReset(false);
       window.setTimeout(() => {
         nameInputRef.current?.focus();
-      }, 20);
+      }, 40);
+    } else {
+      setRendered((currentlyRendered) => {
+        if (!currentlyRendered) return false;
+        setClosing(true);
+        closeTimerRef.current = window.setTimeout(() => {
+          setClosing(false);
+          setRendered(false);
+          closeTimerRef.current = null;
+        }, 170);
+        return true;
+      });
     }
-  }, [isOpen, initialSettings]);
+  }, [isOpen]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    return () => {
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!rendered) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') requestClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [rendered, requestClose]);
 
-  if (!isOpen) return null;
+  if (!rendered) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -85,16 +120,18 @@ export function SettingsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[rgba(58,20,27,0.48)] backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+      data-closing={closing}
+      className="modal-backdrop fixed inset-0 z-50 bg-[rgba(58,20,27,0.48)] backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto scroll-contain"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) requestClose();
       }}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="setup-modal-title"
-        className="bg-canvas rounded-[18px] max-w-lg w-full p-6 border border-[rgba(94,33,43,0.18)] panel-enter my-auto"
+        data-closing={closing}
+        className="modal-surface bg-canvas rounded-[18px] max-w-lg w-full p-6 border border-[rgba(94,33,43,0.18)] my-auto"
       >
         <div className="flex items-start justify-between gap-3 mb-5">
           <div>
@@ -110,7 +147,7 @@ export function SettingsModal({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={requestClose}
             aria-label="Tutup dialog pengaturan siklus"
             className="pressable min-h-[44px] min-w-[44px] rounded-[12px] bg-surface-subtle hover:bg-accent-blush text-ink-primary flex items-center justify-center shrink-0"
           >
@@ -190,6 +227,7 @@ export function SettingsModal({
                 <input
                   id="field-period-duration"
                   type="number"
+                  inputMode="numeric"
                   min={1}
                   max={45}
                   value={periodDuration}
@@ -214,6 +252,7 @@ export function SettingsModal({
                 <input
                   id="field-cycle-length"
                   type="number"
+                  inputMode="numeric"
                   min={15}
                   max={120}
                   value={cycleLength}
@@ -231,7 +270,7 @@ export function SettingsModal({
           {errorMsg && (
             <p
               role="alert"
-              className="text-xs font-medium text-status-alertText bg-status-alertBg border border-[rgba(140,29,46,0.28)] rounded-[12px] px-3.5 py-2.5"
+              className="alert-enter text-xs font-medium text-status-alertText bg-status-alertBg border border-[rgba(140,29,46,0.28)] rounded-[12px] px-3.5 py-2.5"
             >
               {errorMsg}
             </p>
@@ -257,7 +296,7 @@ export function SettingsModal({
           <div className="pt-1 flex items-center gap-3">
             <button
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               className="pressable flex-1 min-h-[44px] px-4 py-2.5 rounded-[12px] bg-surface-elevated hover:bg-surface-subtle text-ink-primary border border-[rgba(94,33,43,0.22)] text-xs sm:text-sm font-semibold whitespace-nowrap"
             >
               Batal
@@ -281,7 +320,7 @@ export function SettingsModal({
                 <span>Reset seluruh data lokal ke awal</span>
               </button>
             ) : (
-              <div className="w-full flex flex-wrap items-center justify-between gap-2 bg-status-alertBg border border-[rgba(140,29,46,0.24)] rounded-[12px] px-3 py-2">
+              <div className="alert-enter w-full flex flex-wrap items-center justify-between gap-2 bg-status-alertBg border border-[rgba(140,29,46,0.24)] rounded-[12px] px-3 py-2">
                 <span className="text-xs font-semibold text-status-alertText">
                   Hapus semua catatan &amp; progres lokal?
                 </span>
@@ -289,7 +328,7 @@ export function SettingsModal({
                   <button
                     type="button"
                     onClick={() => setConfirmReset(false)}
-                    className="px-2.5 py-1 rounded-[8px] bg-surface-elevated text-xs font-semibold text-ink-primary border border-[rgba(94,33,43,0.18)]"
+                    className="pressable px-2.5 py-1 rounded-[8px] bg-surface-elevated text-xs font-semibold text-ink-primary border border-[rgba(94,33,43,0.18)]"
                   >
                     Batal
                   </button>
@@ -297,9 +336,9 @@ export function SettingsModal({
                     type="button"
                     onClick={() => {
                       onResetAllData();
-                      onClose();
+                      requestClose();
                     }}
-                    className="px-2.5 py-1 rounded-[8px] bg-status-alertText text-[#FFFDFC] text-xs font-semibold"
+                    className="pressable px-2.5 py-1 rounded-[8px] bg-status-alertText text-[#FFFDFC] text-xs font-semibold"
                   >
                     Ya, Reset
                   </button>

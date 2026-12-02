@@ -209,11 +209,11 @@ export function RhythmView({
       </div>
 
       {/* Live "Normal gak ya?" 4-Parameter Assessment & Red Flag Safety Protocol */}
-      <div className={`rounded-[16px] border p-5 sm:p-6 space-y-5 ${statusTone.wrap}`}>
+      <div className={`ui-transition rounded-[16px] border p-5 sm:p-6 space-y-5 ${statusTone.wrap}`}>
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div className="space-y-2">
             <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${statusTone.badge}`}
+              className={`ui-transition inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${statusTone.badge}`}
             >
               <StatusIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{statusTone.label}</span>
@@ -243,8 +243,8 @@ export function RhythmView({
           </div>
         </div>
 
-        {/* 4 Clinical Parameters Row (Table-like hairline grid, not nested cards) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-[rgba(94,33,43,0.14)]">
+        {/* 4 Clinical Parameters Row (non-uniform one-shot wave stagger <= 260ms) */}
+        <div className="wave-group grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-[rgba(94,33,43,0.14)]">
           <div className="bg-surface-elevated/90 rounded-[12px] p-3.5 border border-[rgba(94,33,43,0.12)]">
             <span className="text-[11px] font-bold text-ink-muted block">
               1. Frekuensi (Panjang Siklus)
@@ -315,7 +315,7 @@ export function RhythmView({
 
         {/* Specific Red Flags or Observations List */}
         {(pattern.activeRedFlags.length > 0 || pattern.observations.length > 0) && (
-          <div className="bg-surface-elevated/95 rounded-[12px] p-4 border border-[rgba(94,33,43,0.12)] space-y-2">
+          <div className="alert-enter bg-surface-elevated/95 rounded-[12px] p-4 border border-[rgba(94,33,43,0.12)] space-y-2">
             {pattern.activeRedFlags.map((flag, i) => (
               <p
                 key={`rf-${i}`}
@@ -382,13 +382,15 @@ export function RhythmView({
                   )}
                 </div>
 
-                <blockquote className="font-serif italic text-2xl sm:text-[26px] text-ink-primary font-semibold leading-snug prose-measure">
-                  {content.quote}
-                </blockquote>
+                <div key={activePhaseKey} className="readout-swap space-y-3">
+                  <blockquote className="font-serif italic text-2xl sm:text-[26px] text-ink-primary font-semibold leading-snug prose-measure">
+                    {content.quote}
+                  </blockquote>
 
-                <p className="text-sm text-ink-secondary leading-relaxed prose-measure">
-                  {content.summary}
-                </p>
+                  <p className="text-sm text-ink-secondary leading-relaxed prose-measure">
+                    {content.summary}
+                  </p>
+                </div>
 
                 <div className="pt-1">
                   <span className="text-xs font-semibold text-ink-secondary block mb-2">
@@ -499,7 +501,12 @@ export function RhythmView({
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent-sage text-accent-sageText border border-[rgba(61,85,56,0.22)] text-xs font-semibold tabular-nums">
                   {hasLogToday ? (
                     <>
-                      <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                      <Check
+                        key={todayLog.time || 'saved'}
+                        className="check-draw w-3.5 h-3.5 shrink-0"
+                        strokeWidth={2.3}
+                        aria-hidden="true"
+                      />
                       <span>Tersimpan · {todayLog.time || 'Hari ini'}</span>
                     </>
                   ) : (

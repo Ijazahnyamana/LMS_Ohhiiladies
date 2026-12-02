@@ -193,8 +193,12 @@ export function ModulesView({
             </p>
           </div>
           {selectedDecision && (
-            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-accent-sage text-accent-sageText text-xs font-bold">
-              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="alert-enter inline-flex items-center gap-1 px-3 py-1 rounded-full bg-accent-sage text-accent-sageText text-xs font-bold">
+              <CheckCircle2
+                key={selectedDecision}
+                className="check-draw w-3.5 h-3.5"
+                aria-hidden="true"
+              />
               <span>Modul Ditandai Selesai</span>
             </span>
           )}
@@ -269,8 +273,8 @@ export function ModulesView({
           aria-label="Progres penyelesaian kurikulum kohor 6 minggu"
         >
           <div
-            className="h-full bg-accent-primary rounded-full ui-transition"
-            style={{ width: `${progressPct}%` }}
+            className="w-full h-full bg-accent-primary rounded-full progress-scale-bar"
+            style={{ transform: `scaleX(${progressPct / 100})` }}
           />
         </div>
 
@@ -509,7 +513,7 @@ export function ModulesView({
                 </div>
 
                 {learning.quizCompleted ? (
-                  <div className="bg-surface-elevated rounded-[12px] p-5 border border-[rgba(94,33,43,0.12)] text-center space-y-3">
+                  <div className="alert-enter bg-surface-elevated rounded-[12px] p-5 border border-[rgba(94,33,43,0.12)] text-center space-y-3">
                     <p className="font-serif text-3xl font-bold text-ink-primary">
                       Skor M1: {learning.quizScore} dari {QUIZ_ITEMS.length} benar (
                       {Math.round((learning.quizScore / QUIZ_ITEMS.length) * 100)}%)
@@ -537,7 +541,11 @@ export function ModulesView({
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-surface-elevated rounded-[12px] p-5 border border-[rgba(94,33,43,0.12)] space-y-4">
+                  <div className="overflow-x-clip">
+                    <div
+                      key={currentQuizItem.id}
+                      className="step-enter-forward bg-surface-elevated rounded-[12px] p-5 border border-[rgba(94,33,43,0.12)] space-y-4"
+                    >
                     <p className="font-serif text-xl sm:text-2xl font-semibold text-ink-primary leading-snug prose-measure">
                       {currentQuizItem.statement}
                     </p>
@@ -562,7 +570,7 @@ export function ModulesView({
                         </button>
                       </div>
                     ) : (
-                      <div className="pt-4 border-t border-[rgba(94,33,43,0.12)] space-y-3 panel-enter">
+                      <div className="alert-enter pt-4 border-t border-[rgba(94,33,43,0.12)] space-y-3">
                         <span
                           className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
                             isCurrentQuizCorrect
@@ -596,6 +604,7 @@ export function ModulesView({
                         </div>
                       </div>
                     )}
+                    </div>
                   </div>
                 )}
               </div>

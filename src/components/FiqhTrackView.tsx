@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -22,9 +23,28 @@ export function FiqhTrackView({
   onReset,
   onOpenCareTab,
 }: FiqhTrackViewProps) {
+  const [direction, setDirection] = useState<'forward' | 'backward'>('forward');
   const currentFiqhKey = fiqhHistory[fiqhHistory.length - 1] || 'start';
   const currentFiqhNode = getFiqhNode(currentFiqhKey);
   const canGoBack = fiqhHistory.length > 1;
+
+  const handleSelect = (nextKey: string) => {
+    setDirection('forward');
+    onSelectOption(nextKey);
+  };
+
+  const handleBack = () => {
+    setDirection('backward');
+    onStepBack();
+  };
+
+  const handleRestart = () => {
+    setDirection('backward');
+    onReset();
+  };
+
+  const animClass =
+    direction === 'forward' ? 'step-enter-forward' : 'step-enter-backward';
 
   return (
     <div className="surface-panel rounded-[16px] p-5 sm:p-7 space-y-6 panel-enter">
@@ -45,7 +65,7 @@ export function FiqhTrackView({
 
         <button
           type="button"
-          onClick={onReset}
+          onClick={handleRestart}
           className="pressable min-h-[42px] px-4 py-2 rounded-[10px] bg-surface-subtle hover:bg-accent-blush text-ink-primary border border-[rgba(94,33,43,0.16)] text-xs font-semibold shrink-0 self-start inline-flex items-center gap-1.5 whitespace-nowrap"
         >
           <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -53,9 +73,12 @@ export function FiqhTrackView({
         </button>
       </div>
 
-      <div aria-live="polite">
+      <div aria-live="polite" className="overflow-x-clip">
         {currentFiqhNode.isResult ? (
-          <div className="editorial-wash rounded-[14px] p-5 sm:p-6 space-y-4 panel-enter">
+          <div
+            key={currentFiqhKey}
+            className={`${animClass} editorial-wash rounded-[14px] p-5 sm:p-6 space-y-4`}
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span
                 className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold ${
@@ -69,7 +92,7 @@ export function FiqhTrackView({
 
               <button
                 type="button"
-                onClick={onStepBack}
+                onClick={handleBack}
                 className="pressable min-h-[40px] px-3.5 py-1.5 rounded-[10px] bg-surface-elevated hover:bg-surface-subtle text-ink-primary border border-[rgba(94,33,43,0.16)] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -102,7 +125,7 @@ export function FiqhTrackView({
             </div>
 
             {currentFiqhNode.clinicalNote && (
-              <div className="rounded-[12px] p-4 bg-status-alertBg border border-[rgba(140,29,46,0.26)] space-y-2.5">
+              <div className="alert-enter rounded-[12px] p-4 bg-status-alertBg border border-[rgba(140,29,46,0.26)] space-y-2.5">
                 <p className="text-xs sm:text-sm text-status-alertText font-medium flex items-start gap-2 leading-relaxed">
                   <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{currentFiqhNode.clinicalNote}</span>
@@ -121,7 +144,7 @@ export function FiqhTrackView({
             <div className="pt-1">
               <button
                 type="button"
-                onClick={onReset}
+                onClick={handleRestart}
                 className="pressable min-h-[42px] px-5 py-2 rounded-[10px] bg-accent-primary hover:bg-accent-primaryHover text-[#FFFDFC] text-xs sm:text-sm font-semibold whitespace-nowrap"
               >
                 Mulai Simulasi Baru
@@ -129,7 +152,7 @@ export function FiqhTrackView({
             </div>
           </div>
         ) : (
-          <div className="space-y-4 panel-enter">
+          <div key={currentFiqhKey} className={`${animClass} space-y-4`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="px-3 py-1 rounded-full bg-accent-sage text-accent-sageText text-xs font-bold tabular-nums">
                 {currentFiqhNode.stepLabel}
@@ -137,7 +160,7 @@ export function FiqhTrackView({
               {canGoBack && (
                 <button
                   type="button"
-                  onClick={onStepBack}
+                  onClick={handleBack}
                   className="pressable min-h-[40px] px-3.5 py-1.5 rounded-[10px] bg-surface-subtle hover:bg-accent-blush text-ink-primary text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -155,10 +178,10 @@ export function FiqhTrackView({
                 <button
                   key={opt.next}
                   type="button"
-                  onClick={() => onSelectOption(opt.next)}
-                  className="pressable w-full min-h-[64px] p-4 sm:p-5 rounded-[14px] border border-[rgba(94,33,43,0.16)] bg-surface-elevated hover:bg-accent-blush/55 hover:border-accent-primary text-left flex items-center justify-between gap-4 group"
+                  onClick={() => handleSelect(opt.next)}
+                  className="pressable hover-lift-child w-full min-h-[64px] p-4 sm:p-5 rounded-[14px] border border-[rgba(94,33,43,0.16)] bg-surface-elevated hover:bg-accent-blush/55 hover:border-accent-primary text-left flex items-center justify-between gap-4 group"
                 >
-                  <div className="space-y-1">
+                  <div className="lift-target space-y-1">
                     <span className="block text-sm sm:text-base font-bold text-ink-primary group-hover:text-accent-primary">
                       {opt.title}
                     </span>

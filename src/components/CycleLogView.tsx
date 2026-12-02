@@ -58,6 +58,7 @@ export function CycleLogView({
   const todayParts = TODAY_STR.split('-').map(Number);
   const [viewYear, setViewYear] = useState(todayParts[0]);
   const [viewMonth, setViewMonth] = useState(todayParts[1] - 1);
+  const [monthDir, setMonthDir] = useState<'forward' | 'backward' | null>(null);
   const [isEditingSelected, setIsEditingSelected] = useState(false);
 
   // Add past cycle record form
@@ -89,6 +90,7 @@ export function CycleLogView({
   const cycleLengths = computeCycleLengthsFromHistory(sortedHistory);
 
   const handlePrevMonth = () => {
+    setMonthDir('backward');
     if (viewMonth === 0) {
       setViewYear((y) => y - 1);
       setViewMonth(11);
@@ -98,6 +100,7 @@ export function CycleLogView({
   };
 
   const handleNextMonth = () => {
+    setMonthDir('forward');
     if (viewMonth === 11) {
       setViewYear((y) => y + 1);
       setViewMonth(0);
@@ -215,11 +218,19 @@ export function CycleLogView({
             ))}
           </div>
 
-          <div
-            role="grid"
-            aria-label="Kalender siklus bulanan"
-            className="grid grid-cols-7 gap-1.5"
-          >
+          <div className="overflow-x-clip">
+            <div
+              key={`${viewYear}-${viewMonth}`}
+              role="grid"
+              aria-label="Kalender siklus bulanan"
+              className={`grid grid-cols-7 gap-1.5 ${
+                monthDir === 'forward'
+                  ? 'step-enter-forward'
+                  : monthDir === 'backward'
+                    ? 'step-enter-backward'
+                    : ''
+              }`}
+            >
             {Array.from({ length: leadingEmptyDays }).map((_, idx) => (
               <div key={`empty-${idx}`} aria-hidden="true" />
             ))}
@@ -285,6 +296,7 @@ export function CycleLogView({
                 </button>
               );
             })}
+            </div>
           </div>
         </div>
 

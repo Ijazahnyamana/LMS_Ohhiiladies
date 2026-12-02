@@ -40,8 +40,17 @@
   --accent-blush: #FCEAEA;
   --accent-sage: #E9F0E6;
   --accent-sage-text: #3D5538;
+
+  /* Motion tokens (Emil Kowalski / Impeccable calibrated curves) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --dur-press: 140ms;
+  --dur-ui: 200ms;
+  --dur-view: 240ms;
+  --dur-focal: 440ms;
 }
 
 @layer base {
@@ -51,6 +60,8 @@
     background-color: var(--bg-canvas);
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
   }
 
   body {
@@ -77,7 +88,32 @@
   h3,
   h4 {
     text-wrap: balance;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.018em;
+  }
+
+  /* Native mobile touch responsiveness (no 300ms delay, no long-press text selection on controls) */
+  button,
+  a,
+  [role="button"],
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"],
+  [role="tab"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Prevent iOS Safari auto-zoom on coarse pointer (touch) inputs without disabling user zoom */
+  @media (pointer: coarse) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
 
   ::selection {
@@ -90,7 +126,6 @@
     outline-offset: 2px;
   }
 
-  /* Custom subtle scrollbar matching brand palette */
   ::-webkit-scrollbar {
     width: 9px;
     height: 9px;
@@ -111,7 +146,7 @@
   }
 }
 
-/* Single elevation rule: crisp hairline border, never ghost card border + heavy shadow */
+/* Surface system: single declared elevation (crisp hairline border) */
 .surface-panel {
   background-color: var(--bg-surface-elevated);
   border: 1px solid var(--border-subtle);
@@ -136,26 +171,124 @@
   max-width: 68ch;
 }
 
+/* Safe area helpers for mobile notch & home indicator */
+.safe-bottom-dock {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom, 0px));
+}
+
+.safe-top-bar {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.scroll-contain {
+  overscroll-behavior: contain;
+}
+
+/* Explicit property transitions (never transition: all) */
 .ui-transition {
   transition-property: background-color, border-color, color, opacity, transform;
-  transition-duration: 180ms;
+  transition-duration: var(--dur-ui);
   transition-timing-function: var(--ease-out);
 }
 
 .pressable {
   transition-property: background-color, border-color, color, transform, opacity;
-  transition-duration: 160ms;
+  transition-duration: var(--dur-press);
   transition-timing-function: var(--ease-out);
 }
 
 .pressable:active:not(:disabled) {
-  transform: scale(0.975);
+  transform: scale(0.972);
 }
 
+/* Hover surface feedback gated strictly to precise hover-capable pointers */
+@media (hover: hover) and (pointer: fine) {
+  .hover-border-strong:hover {
+    border-color: var(--border-strong);
+  }
+
+  .hover-lift-child .lift-target {
+    transition-property: transform;
+    transition-duration: 180ms;
+    transition-timing-function: var(--ease-out);
+  }
+
+  .hover-lift-child:hover .lift-target {
+    transform: translateY(-1.5px);
+  }
+}
+
+/* Clip-path sliding tab indicator (synchronized pill + text color transition) */
+.tab-clip-overlay {
+  transition-property: clip-path;
+  transition-duration: 260ms;
+  transition-timing-function: var(--ease-in-out);
+}
+
+/* GPU-composited progress bar (scaleX instead of width) */
+.progress-scale-bar {
+  transform-origin: left center;
+  transition-property: transform;
+  transition-duration: 360ms;
+  transition-timing-function: var(--ease-editorial);
+}
+
+/* Focal SVG Cycle Ring orbital indicator (pure compositor transform rotation) */
+.cycle-orbit-rotor {
+  transform-origin: 120px 120px;
+  transition-property: transform;
+  transition-duration: var(--dur-focal);
+  transition-timing-function: var(--ease-editorial);
+}
+
+.cycle-arc-segment {
+  transition-property: opacity, stroke-width;
+  transition-duration: 340ms;
+  transition-timing-function: var(--ease-editorial);
+}
+
+/* Subtle blur-masked readout swap inside CycleRing */
+@keyframes readoutSwap {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: blur(2.5px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+.readout-swap {
+  animation: readoutSwap 240ms var(--ease-out) both;
+}
+
+/* Gentle pulse halo on actual today's orbital marker */
+@keyframes orbitHalo {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.08;
+    transform: scale(1.42);
+  }
+}
+
+.orbit-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitHalo 3.2s ease-in-out infinite;
+}
+
+/* One-shot container entrance (high-frequency views: fast, subtle, no nested stagger) */
 @keyframes panelReveal {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -164,17 +297,205 @@
 }
 
 .panel-enter {
-  animation: panelReveal 220ms var(--ease-out) forwards;
+  animation: panelReveal var(--dur-view) var(--ease-out) both;
 }
 
+/* Direction-aware sequential card transitions (Quiz, Fiqh, Calendar months) */
+@keyframes stepForward {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes stepBackward {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.step-enter-forward {
+  animation: stepForward 230ms var(--ease-out) both;
+}
+
+.step-enter-backward {
+  animation: stepBackward 230ms var(--ease-out) both;
+}
+
+/* Non-uniform wave stagger for one-shot initial metric strip / hero cards (total <= 260ms) */
+@keyframes waveItem {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wave-group > * {
+  animation: waveItem 280ms var(--ease-out) both;
+}
+
+.wave-group > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.wave-group > *:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.wave-group > *:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.wave-group > *:nth-child(4) {
+  animation-delay: 105ms;
+}
+
+/* Alert / Clinical feedback reveal (scale from 0.975, never scale(0)) */
+@keyframes alertReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.975) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.alert-enter {
+  animation: alertReveal 220ms var(--ease-out) both;
+}
+
+/* Sonner-calibrated Toast: interruptible CSS transition + @starting-style (no keyframes) */
+.toast-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-property: opacity, transform;
+  transition-duration: 360ms;
+  transition-timing-function: ease;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(100%) scale(0.97);
+  }
+}
+
+.toast-item[data-closing="true"] {
+  opacity: 0;
+  transform: translateY(100%) scale(0.97);
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-out);
+}
+
+/* Centered Modal enter/exit with asymmetric timing (exit faster than enter) */
+.modal-backdrop {
+  opacity: 1;
+  transition-property: opacity;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.modal-backdrop[data-closing="true"] {
+  opacity: 0;
+  transition-duration: 160ms;
+}
+
+.modal-surface {
+  transform-origin: center;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition-property: opacity, transform;
+  transition-duration: 250ms;
+  transition-timing-function: var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+}
+
+.modal-surface[data-closing="true"] {
+  opacity: 0;
+  transform: scale(0.97) translateY(4px);
+  transition-duration: 160ms;
+}
+
+/* Drawn SVG Checkmark choreography (stroke-dashoffset) */
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.check-draw path,
+.check-draw polyline {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 0;
+  animation: drawCheck 260ms var(--ease-out) both;
+}
+
+/* Intentional prefers-reduced-motion: drop spatial movement & loops, preserve gentle opacity/state cues */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .orbit-halo {
+    animation: none;
+    opacity: 0.22;
+  }
+
+  .panel-enter,
+  .step-enter-forward,
+  .step-enter-backward,
+  .alert-enter,
+  .readout-swap,
+  .wave-group > * {
+    animation-name: gentleFade !important;
+    animation-duration: 160ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  .cycle-orbit-rotor,
+  .tab-clip-overlay,
+  .progress-scale-bar,
+  .toast-item,
+  .modal-surface,
+  .modal-backdrop {
+    transition-duration: 140ms !important;
+  }
+
+  .pressable:active:not(:disabled) {
+    transform: none;
+  }
+
+  @keyframes gentleFade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 

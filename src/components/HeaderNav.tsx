@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   Activity,
   BookOpen,
@@ -60,6 +60,33 @@ export function HeaderNav({
   onSelectTab,
   onOpenSettings,
 }: HeaderNavProps) {
+  const navRef = useRef<HTMLElement | null>(null);
+  const tabRefs = useRef<Partial<Record<MainTabId, HTMLButtonElement | null>>>({});
+  const [clipInset, setClipInset] = useState<string | null>(null);
+
+  const measureClip = useCallback(() => {
+    const container = navRef.current;
+    const activeEl = tabRefs.current[activeTab];
+    if (!container || !activeEl) return;
+
+    const totalW = container.offsetWidth;
+    if (totalW <= 0) return;
+
+    const left = activeEl.offsetLeft;
+    const right = Math.max(0, totalW - (left + activeEl.offsetWidth));
+    setClipInset(`inset(4px ${right.toFixed(1)}px 4px ${left.toFixed(1)}px round 11px)`);
+  }, [activeTab]);
+
+  useLayoutEffect(() => {
+    measureClip();
+  }, [measureClip, hasRedFlags]);
+
+  useEffect(() => {
+    const handleResize = () => measureClip();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [measureClip]);
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
@@ -73,7 +100,7 @@ export function HeaderNav({
 
   return (
     <>
-      <header className="no-print sticky top-0 z-30 bg-canvas/92 backdrop-blur-md border-b border-[rgba(94,33,43,0.13)]">
+      <header className="no-print safe-top-bar sticky top-0 z-30 bg-canvas/92 backdrop-blur-md border-b border-[rgba(94,33,43,0.13)]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3.5 min-w-0">
             <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-[14px] bg-surface-elevated border border-[rgba(94,33,43,0.14)] overflow-hidden flex items-center justify-center shrink-0">
@@ -102,7 +129,7 @@ export function HeaderNav({
             <button
               type="button"
               onClick={onOpenSettings}
-              className="pressable min-h-[44px] px-3.5 sm:px-4 py-2 rounded-[12px] bg-surface-elevated hover:bg-surface-subtle text-ink-primary border border-[rgba(94,33,43,0.22)] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap"
+              className="pressable hover-border-strong min-h-[44px] px-3.5 sm:px-4 py-2 rounded-[12px] bg-surface-elevated hover:bg-surface-subtle text-ink-primary border border-[rgba(94,33,43,0.2)] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap"
             >
               <SlidersHorizontal
                 className="w-4 h-4 text-accent-primary shrink-0"
@@ -114,20 +141,25 @@ export function HeaderNav({
           </div>
         </div>
 
-        {/* Desktop Top Navigation */}
+        {/* Desktop Top Navigation with Synchronized Clip-Path Pill Overlay */}
         <div className="hidden md:block border-t border-[rgba(94,33,43,0.08)] bg-surface-elevated/75">
           <div className="max-w-6xl mx-auto px-6 py-2 flex items-center justify-between gap-4">
             <nav
+              ref={navRef}
               role="tablist"
               aria-label="Navigasi Utama In Her Cycle"
-              className="inline-flex p-1 rounded-[14px] bg-surface-subtle border border-[rgba(94,33,43,0.12)] gap-1"
+              className="relative inline-flex p-1 rounded-[14px] bg-surface-subtle border border-[rgba(94,33,43,0.12)] gap-1"
             >
+              {/* Base interactive tab row */}
               {NAV_TABS.map(({ id, label, Icon }) => {
                 const isActive = activeTab === id;
                 const showCareIndicator = id === 'care' && hasRedFlags;
                 return (
                   <button
                     key={id}
+                    ref={(el) => {
+                      tabRefs.current[id] = el;
+                    }}
                     type="button"
                     role="tab"
                     id={`tab-desk-${id}`}
@@ -136,25 +168,48 @@ export function HeaderNav({
                     tabIndex={isActive ? 0 : -1}
                     onClick={() => onSelectTab(id)}
                     onKeyDown={handleKeyDown}
-                    className={`pressable min-h-[42px] px-4 py-2 rounded-[11px] text-sm inline-flex items-center gap-2 whitespace-nowrap ${
-                      isActive
-                        ? 'font-semibold bg-accent-primary text-[#FFFDFC]'
-                        : 'font-medium text-ink-secondary hover:text-ink-primary hover:bg-surface-elevated/90'
+                    className={`pressable min-h-[42px] px-4 py-2 rounded-[11px] text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap ${
+                      !clipInset && isActive
+                        ? 'bg-accent-primary text-[#FFFDFC]'
+                        : 'text-ink-secondary hover:text-ink-primary'
                     }`}
                   >
                     <Icon className="w-4 h-4 shrink-0" strokeWidth={1.85} aria-hidden="true" />
                     <span>{label}</span>
                     {showCareIndicator && (
                       <span
-                        className={`w-2 h-2 rounded-full shrink-0 ${
-                          isActive ? 'bg-[#FCEAEA]' : 'bg-status-alertText'
-                        }`}
+                        className="w-2 h-2 rounded-full shrink-0 bg-status-alertText"
                         aria-label="Ada sinyal tanda bahaya tercatat"
                       />
                     )}
                   </button>
                 );
               })}
+
+              {/* Clipped active-state mirror (text + burgundy fill transition in perfect sync) */}
+              {clipInset && (
+                <div
+                  aria-hidden="true"
+                  className="tab-clip-overlay pointer-events-none absolute inset-0 inline-flex p-1 gap-1 bg-accent-primary rounded-[14px]"
+                  style={{ clipPath: clipInset }}
+                >
+                  {NAV_TABS.map(({ id, label, Icon }) => {
+                    const showCareIndicator = id === 'care' && hasRedFlags;
+                    return (
+                      <div
+                        key={`mirror-${id}`}
+                        className="min-h-[42px] px-4 py-2 rounded-[11px] text-sm font-semibold text-[#FFFDFC] inline-flex items-center gap-2 whitespace-nowrap"
+                      >
+                        <Icon className="w-4 h-4 shrink-0" strokeWidth={1.85} />
+                        <span>{label}</span>
+                        {showCareIndicator && (
+                          <span className="w-2 h-2 rounded-full shrink-0 bg-[#FCEAEA]" />
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </nav>
 
             <span className="hidden lg:inline text-xs font-medium text-ink-muted whitespace-nowrap tabular-nums">
@@ -164,11 +219,11 @@ export function HeaderNav({
         </div>
       </header>
 
-      {/* Mobile Persistent Bottom Dock (< 768px) */}
+      {/* Mobile Persistent Bottom Dock (< 768px) with safe-area padding */}
       <nav
         role="tablist"
         aria-label="Navigasi Utama Mobile"
-        className="no-print md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-elevated/96 backdrop-blur-md border-t border-[rgba(94,33,43,0.15)] px-2 py-1.5"
+        className="no-print safe-bottom-dock md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-elevated/96 backdrop-blur-md border-t border-[rgba(94,33,43,0.15)] px-2 pt-1.5"
       >
         <div className="grid grid-cols-4 gap-1 max-w-lg mx-auto">
           {NAV_TABS.map(({ id, mobileLabel, Icon }) => {
@@ -189,7 +244,7 @@ export function HeaderNav({
                     : 'text-ink-secondary font-medium'
                 }`}
               >
-                <Icon className="w-4 h-4" strokeWidth={1.9} aria-hidden="true" />
+                <Icon className="w-4 h-4" strokeWidth={isActive ? 2.1 : 1.85} aria-hidden="true" />
                 <span className="text-[11px] leading-none">{mobileLabel}</span>
                 {showCareIndicator && (
                   <span

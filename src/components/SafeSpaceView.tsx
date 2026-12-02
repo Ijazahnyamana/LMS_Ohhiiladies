@@ -180,7 +180,7 @@ export function SafeSpaceView({
             {liveDetectedFlags.length > 0 && (
               <div
                 role="alert"
-                className="rounded-[12px] p-4 bg-status-alertBg border border-[rgba(140,29,46,0.3)] space-y-2.5 panel-enter"
+                className="alert-enter rounded-[12px] p-4 bg-status-alertBg border border-[rgba(140,29,46,0.3)] space-y-2.5"
               >
                 <p className="text-xs font-bold text-status-alertText flex items-center gap-1.5">
                   <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -241,7 +241,7 @@ export function SafeSpaceView({
               </div>
             )}
 
-            <div className="space-y-2.5 max-h-[360px] overflow-y-auto pr-1">
+            <div className="scroll-contain space-y-2.5 max-h-[360px] overflow-y-auto pr-1">
               {appState.anonymousQuestions.map((item) => (
                 <article
                   key={item.id}

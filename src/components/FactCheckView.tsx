@@ -152,7 +152,7 @@ export function FactCheckView({
                 </div>
 
                 {isRevealed && (
-                  <div className="surface-tinted rounded-[12px] p-4 space-y-3 panel-enter">
+                  <div className="alert-enter surface-tinted rounded-[12px] p-4 space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                       <p className="text-ink-secondary leading-relaxed">
                         <strong className="text-ink-primary">Siapa:</strong>{' '}
