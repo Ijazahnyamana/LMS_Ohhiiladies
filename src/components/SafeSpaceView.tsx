@@ -27,6 +27,8 @@ import {
 import { MODULES_CATALOG } from '../data/curriculumData';
 import { offsetDateStr, TODAY_STR } from '../data/cycleData';
 import { detectRedFlagKeywords, formatDateID } from '../utils/cycleLogic';
+import { RevealSection } from './motion/RevealSection';
+import { emitSparkleFromEvent } from './motion/SparkleEngine';
 
 interface SafeSpaceViewProps {
   appState: AppState;
@@ -220,7 +222,7 @@ export function SafeSpaceView({
             <button
               type="submit"
               disabled={questionText.trim().length < 8}
-              className="pressable min-h-[44px] px-5 py-2.5 rounded-[12px] bg-accent-primary hover:bg-accent-primaryHover disabled:opacity-45 disabled:cursor-not-allowed text-[#FFFDFC] text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
+              className="pressable btn-halo min-h-[44px] px-5 py-2.5 rounded-[12px] bg-accent-primary hover:bg-accent-primaryHover disabled:opacity-45 disabled:cursor-not-allowed text-[#FFFDFC] text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
             >
               <Send className="w-4 h-4" aria-hidden="true" />
               <span>Kirim ke Antrean Aman</span>
@@ -281,7 +283,8 @@ export function SafeSpaceView({
       </div>
 
       {/* 2. Live Sessions <= 60 mins + Recordings & Written Notes Archive */}
-      <div className="surface-panel rounded-[16px] p-5 sm:p-7 space-y-5">
+      <RevealSection>
+        <div className="surface-panel rounded-[16px] p-5 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[rgba(94,33,43,0.12)]">
           <div>
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-ink-primary inline-flex items-center gap-2">
@@ -336,10 +339,12 @@ export function SafeSpaceView({
             </article>
           ))}
         </div>
-      </div>
+        </div>
+      </RevealSection>
 
       {/* 3. Integration: 30-Day Habit Plan, Habit Buddy & 3-Question Reaction Poll */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <RevealSection>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* 30-Day Habit Plan + Habit Buddy */}
         <div className="lg:col-span-6 editorial-wash rounded-[16px] p-5 sm:p-6 space-y-4">
           <div className="flex items-center gap-2">
@@ -413,7 +418,10 @@ export function SafeSpaceView({
                     <button
                       key={dStr}
                       type="button"
-                      onClick={() => toggleHabitDay(dStr)}
+                      onClick={(e) => {
+                        emitSparkleFromEvent(e, 'tap');
+                        toggleHabitDay(dStr);
+                      }}
                       aria-pressed={checked}
                       aria-label={`Tandai kebiasaan tanggal ${formatDateID(dStr)}`}
                       className={`pressable min-h-[48px] rounded-[10px] border flex flex-col items-center justify-center gap-0.5 text-xs tabular-nums ${
@@ -522,16 +530,18 @@ export function SafeSpaceView({
 
           <button
             type="submit"
-            className="pressable min-h-[42px] px-4 py-2 rounded-[10px] bg-accent-primary hover:bg-accent-primaryHover text-[#FFFDFC] text-xs font-semibold inline-flex items-center gap-1.5"
+            className="pressable btn-halo min-h-[42px] px-4 py-2 rounded-[10px] bg-accent-primary hover:bg-accent-primaryHover text-[#FFFDFC] text-xs font-semibold inline-flex items-center gap-1.5"
           >
             <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
             <span>Simpan Evaluasi Reaksi</span>
           </button>
         </form>
-      </div>
+        </div>
+      </RevealSection>
 
       {/* 4. Governance & Trust Charter (Section 24.2) */}
-      <div className="surface-panel rounded-[16px] p-5 sm:p-6 space-y-4">
+      <RevealSection>
+        <div className="surface-panel rounded-[16px] p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-accent-sageText shrink-0" aria-hidden="true" />
           <h3 className="font-serif text-2xl font-bold text-ink-primary">
@@ -551,7 +561,8 @@ export function SafeSpaceView({
             </div>
           ))}
         </div>
-      </div>
+        </div>
+      </RevealSection>
     </section>
   );
 }

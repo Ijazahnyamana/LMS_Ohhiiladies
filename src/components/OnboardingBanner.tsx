@@ -303,7 +303,7 @@ export function OnboardingBanner({
           <button
             type="button"
             onClick={handleSave}
-            className="pressable min-h-[44px] px-5 py-2.5 rounded-[12px] bg-accent-primary hover:bg-accent-primaryHover text-[#FFFDFC] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap"
+            className="pressable btn-halo min-h-[44px] px-5 py-2.5 rounded-[12px] bg-accent-primary hover:bg-accent-primaryHover text-[#FFFDFC] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap"
           >
             <Sparkles className="w-4 h-4" aria-hidden="true" />
             <span>Aktifkan Jalur Belajarku</span>

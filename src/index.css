@@ -454,15 +454,270 @@
   animation: drawCheck 260ms var(--ease-out) both;
 }
 
+/* === Editorial Motion Layer (adapted from mariejadicentil.com for Ladies & Gentlewomen) === */
+
+/* 1. Ambient pastel glows drifting gently on GPU */
+@keyframes ambientFloat1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(28px, 22px, 0) scale(1.07);
+  }
+}
+
+@keyframes ambientFloat2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-26px, 28px, 0) scale(1.08);
+  }
+}
+
+@keyframes ambientFloat3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(18px, -24px, 0) scale(1.05);
+  }
+}
+
+.ambient-blob-1 {
+  animation: ambientFloat1 15s ease-in-out infinite alternate;
+}
+
+.ambient-blob-2 {
+  animation: ambientFloat2 18s ease-in-out infinite alternate;
+}
+
+.ambient-blob-3 {
+  animation: ambientFloat3 13s ease-in-out infinite alternate;
+}
+
+/* 2. Soft desktop-only pointer glow (moved via ref transform, zero React re-renders) */
+.pointer-glow {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pointer-glow {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 260px;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(
+      circle,
+      rgba(224, 152, 160, 0.24) 0%,
+      rgba(211, 222, 206, 0.12) 45%,
+      rgba(250, 246, 244, 0) 72%
+    );
+    opacity: 0;
+    transition: opacity 280ms ease;
+    will-change: transform;
+  }
+}
+
+/* 3. Non-blocking scroll reveal (.rv -> .rv.in, triggered once) */
+.rv {
+  opacity: 0;
+  transform: translateY(16px);
+  transition-property: opacity, transform;
+  transition-duration: 560ms;
+  transition-timing-function: var(--ease-editorial);
+}
+
+.rv.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 4. Four-point SVG star twinkle on Deep Burgundy Philosophy Banner */
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.72) rotate(12deg);
+  }
+}
+
+.star-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: starTwinkle 3.4s ease-in-out infinite;
+}
+
+.star-twinkle-delay-1 {
+  animation-delay: 1.1s;
+}
+
+.star-twinkle-delay-2 {
+  animation-delay: 2s;
+}
+
+/* 5. Halo ring hover on primary CTAs + close button 90deg spin (pointer-fine only) */
+@media (hover: hover) and (pointer: fine) {
+  .btn-halo {
+    transition-property: background-color, border-color, color, transform, box-shadow;
+    transition-duration: 220ms;
+    transition-timing-function: var(--ease-out);
+  }
+
+  .btn-halo:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow:
+      0 0 0 4px rgba(217, 138, 138, 0.28),
+      0 10px 24px -10px rgba(110, 43, 54, 0.32);
+  }
+
+  .btn-close-spin svg {
+    transition-property: transform;
+    transition-duration: 220ms;
+    transition-timing-function: var(--ease-out);
+  }
+
+  .btn-close-spin:hover svg {
+    transform: rotate(90deg);
+  }
+}
+
+/* 6. Fanned printable card stack (adapted from mariejadicentil.com .vb-stack) */
+.fanned-stack {
+  position: relative;
+}
+
+.fanned-sheet {
+  transition-property: transform;
+  transition-duration: 460ms;
+  transition-timing-function: var(--ease-editorial);
+}
+
+.fanned-sheet-left {
+  transform: translateX(-26%) translateY(4px) rotate(-10deg) scale(0.92);
+}
+
+.fanned-sheet-right {
+  transform: translateX(26%) translateY(4px) rotate(9deg) scale(0.92);
+}
+
+.fanned-sheet-center {
+  transform: translateY(0) scale(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fanned-stack:hover .fanned-sheet-left {
+    transform: translateX(-38%) translateY(2px) rotate(-14deg) scale(0.94);
+  }
+
+  .fanned-stack:hover .fanned-sheet-right {
+    transform: translateX(38%) translateY(2px) rotate(13deg) scale(0.94);
+  }
+
+  .fanned-stack:hover .fanned-sheet-center {
+    transform: translateY(-4px) scale(1.02);
+  }
+}
+
+.fanned-stack[data-open="true"] .fanned-sheet-left {
+  transform: translateX(-38%) translateY(2px) rotate(-14deg) scale(0.94);
+}
+
+.fanned-stack[data-open="true"] .fanned-sheet-right {
+  transform: translateX(38%) translateY(2px) rotate(13deg) scale(0.94);
+}
+
+.fanned-stack[data-open="true"] .fanned-sheet-center {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* 7. Tactile tap-bloom & milestone sparkle burst */
+@keyframes tapBloomRing {
+  0% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.9);
+  }
+}
+
+@keyframes sparkleFly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.05) rotate(42deg);
+  }
+}
+
+.tap-bloom-ring {
+  position: fixed;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(110, 43, 54, 0.34);
+  background: radial-gradient(circle, rgba(252, 234, 234, 0.65) 0%, rgba(252, 234, 234, 0) 70%);
+  pointer-events: none;
+  z-index: 60;
+  animation: tapBloomRing 620ms var(--ease-out) forwards;
+}
+
+.sparkle-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 60;
+  animation: sparkleFly 760ms var(--ease-out) forwards;
+}
+
+/* Deep Burgundy statement banner with crisp inset clip-path */
+.editorial-dark-banner {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(217, 138, 138, 0.24) 0%, rgba(217, 138, 138, 0) 48%),
+    radial-gradient(circle at 12% 88%, rgba(127, 150, 120, 0.22) 0%, rgba(127, 150, 120, 0) 46%),
+    #3A141B;
+  clip-path: inset(0 round 16px);
+}
+
 /* Intentional prefers-reduced-motion: drop spatial movement & loops, preserve gentle opacity/state cues */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .orbit-halo {
-    animation: none;
-    opacity: 0.22;
+  .orbit-halo,
+  .ambient-blob-1,
+  .ambient-blob-2,
+  .ambient-blob-3,
+  .star-twinkle {
+    animation: none !important;
+  }
+
+  .pointer-glow,
+  .tap-bloom-ring,
+  .sparkle-particle {
+    display: none !important;
+  }
+
+  .rv {
+    opacity: 1;
+    transform: none;
+    transition: opacity 160ms ease;
   }
 
   .panel-enter,
@@ -481,12 +736,14 @@
   .progress-scale-bar,
   .toast-item,
   .modal-surface,
-  .modal-backdrop {
+  .modal-backdrop,
+  .fanned-sheet {
     transition-duration: 140ms !important;
   }
 
-  .pressable:active:not(:disabled) {
-    transform: none;
+  .pressable:active:not(:disabled),
+  .btn-halo:hover:not(:disabled) {
+    transform: none !important;
   }
 
   @keyframes gentleFade {

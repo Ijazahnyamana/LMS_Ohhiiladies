@@ -18,6 +18,9 @@ import {
   CyclePatternAssessment,
   formatDateID,
 } from '../utils/cycleLogic';
+import { FannedCardStack } from './motion/FannedCardStack';
+import { RevealSection } from './motion/RevealSection';
+import { emitSparkleFromEvent } from './motion/SparkleEngine';
 
 interface CareReferralViewProps {
   appState: AppState;
@@ -79,43 +82,60 @@ export function CareReferralView({
       aria-labelledby="tab-desk-care"
       className="space-y-6 panel-enter"
     >
-      {/* Header */}
-      <div className="no-print flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink-primary">
-            Kartu Konsultasi &amp; Jalur Periksa
-          </h2>
-          <p className="text-xs sm:text-sm text-ink-secondary mt-1 prose-measure">
-            Biar kamu nggak bingung atau deg-degan waktu ke faskes: bawa ringkasan siklus ini dan lihat pilihan layanan publik maupun privat yang paling pas.
-          </p>
+      {/* Header + Fanned Printable Card Stack Teaser (adapted from mariejadicentil.com) */}
+      <div className="no-print editorial-wash rounded-[16px] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="space-y-3 max-w-xl">
+          <div>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink-primary">
+              Kartu Konsultasi &amp; Jalur Periksa
+            </h2>
+            <p className="text-xs sm:text-sm text-ink-secondary mt-1 prose-measure leading-relaxed">
+              Biar kamu nggak bingung atau deg-degan waktu ke faskes: bawa ringkasan siklus ini dan lihat pilihan layanan publik maupun privat yang paling pas.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={(e) => {
+                emitSparkleFromEvent(e, 'tap');
+                handleCopyPlainText();
+              }}
+              className="pressable min-h-[42px] px-4 py-2 rounded-[10px] bg-surface-elevated hover:bg-surface-subtle text-ink-primary border border-[rgba(94,33,43,0.2)] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
+            >
+              {copied ? (
+                <>
+                  <Check className="check-draw w-4 h-4 text-accent-sageText" aria-hidden="true" />
+                  <span>Teks Kartu Tersalin</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-4 h-4 text-accent-primary" aria-hidden="true" />
+                  <span>Salin Ringkasan</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                emitSparkleFromEvent(e, 'tap');
+                handlePrint();
+              }}
+              className="pressable btn-halo min-h-[42px] px-4 py-2 rounded-[10px] bg-accent-primary hover:bg-accent-primaryHover text-[#FFFDFC] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <Printer className="w-4 h-4" aria-hidden="true" />
+              <span>Cetak / Simpan PDF</span>
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={handleCopyPlainText}
-            className="pressable min-h-[42px] px-4 py-2 rounded-[10px] bg-surface-elevated hover:bg-surface-subtle text-ink-primary border border-[rgba(94,33,43,0.2)] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
-          >
-            {copied ? (
-              <>
-                <Check className="w-4 h-4 text-accent-sageText" aria-hidden="true" />
-                <span>Teks Kartu Tersalin</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4 text-accent-primary" aria-hidden="true" />
-                <span>Salin Ringkasan</span>
-              </>
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={handlePrint}
-            className="pressable min-h-[42px] px-4 py-2 rounded-[10px] bg-accent-primary hover:bg-accent-primaryHover text-[#FFFDFC] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"
-          >
-            <Printer className="w-4 h-4" aria-hidden="true" />
-            <span>Cetak / Simpan PDF</span>
-          </button>
+        <div className="shrink-0">
+          <FannedCardStack
+            averageCycleLength={pattern.averageCycleLength}
+            latestDuration={pattern.latestPeriodDuration}
+            facilityShortName={selectedFacility.name.split('(')[0].trim()}
+            questionCount={card.questions.filter((q) => q.trim().length > 0).length}
+          />
         </div>
       </div>
 
@@ -315,7 +335,8 @@ export function CareReferralView({
       </div>
 
       {/* Care Pathways Map (Public JKN/Puskesmas + Bidan + SpOG + Psikolog) */}
-      <div className="no-print surface-panel rounded-[16px] p-5 sm:p-7 space-y-5">
+      <RevealSection className="no-print">
+        <div className="surface-panel rounded-[16px] p-5 sm:p-7 space-y-5">
         <div className="pb-4 border-b border-[rgba(94,33,43,0.12)]">
           <h3 className="font-serif text-2xl sm:text-3xl font-bold text-ink-primary inline-flex items-center gap-2">
             <Building2 className="w-5 h-5 text-accent-primary" aria-hidden="true" />
@@ -375,10 +396,12 @@ export function CareReferralView({
             </article>
           ))}
         </div>
-      </div>
+        </div>
+      </RevealSection>
 
       {/* Quick 1-Page Red Flag Reference */}
-      <div className="no-print surface-panel rounded-[16px] p-5 sm:p-6 space-y-4">
+      <RevealSection className="no-print">
+        <div className="surface-panel rounded-[16px] p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
           <ShieldAlert className="w-5 h-5 text-status-alertText shrink-0" aria-hidden="true" />
           <h3 className="font-serif text-2xl font-bold text-ink-primary">
@@ -404,7 +427,8 @@ export function CareReferralView({
             </div>
           ))}
         </div>
-      </div>
+        </div>
+      </RevealSection>
     </section>
   );
 }

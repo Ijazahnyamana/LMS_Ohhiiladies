@@ -40,6 +40,7 @@ import {
 import { FactCheckView } from './FactCheckView';
 import { FiqhTrackView } from './FiqhTrackView';
 import { PrePostTestPanel } from './PrePostTestPanel';
+import { emitSparkleFromEvent } from './motion/SparkleEngine';
 
 export type CurriculumSectionId =
   | 'prepost'
@@ -211,7 +212,10 @@ export function ModulesView({
               <button
                 key={id}
                 type="button"
-                onClick={() => onSelectModuleDecision(moduleId, id)}
+                onClick={(e) => {
+                  emitSparkleFromEvent(e, 'celebrate');
+                  onSelectModuleDecision(moduleId, id);
+                }}
                 aria-pressed={active}
                 className={`pressable p-3.5 rounded-[12px] border text-left space-y-1 ${
                   active

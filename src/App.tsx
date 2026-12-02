@@ -8,6 +8,8 @@ import { BrandMark } from './components/BrandMark';
 import { CareReferralView } from './components/CareReferralView';
 import { HeaderNav } from './components/HeaderNav';
 import { CurriculumSectionId, ModulesView } from './components/ModulesView';
+import { AmbientBackdrop } from './components/motion/AmbientBackdrop';
+import { emitSparkle, SparkleOverlay } from './components/motion/SparkleEngine';
 import { RhythmView } from './components/RhythmView';
 import { SafeSpaceView } from './components/SafeSpaceView';
 import { SettingsModal } from './components/SettingsModal';
@@ -464,6 +466,7 @@ export default function App() {
 
   const handleCompleteOnboarding = (next: OnboardingState) => {
     setAppState((prev) => ({ ...prev, onboarding: next }));
+    emitSparkle('celebrate');
     showToast('Onboarding Pekan 0 selesai. Lanjutkan ke Pre-Test atau Modul 1!');
   };
 
@@ -489,6 +492,7 @@ export default function App() {
               postTestScore: score,
             },
     }));
+    emitSparkle('celebrate');
     showToast(
       `${mode === 'pre' ? 'Pre-Test' : 'Post-Test'} tersimpan: skor ${score}/10 (${score * 10}%).`
     );
@@ -586,6 +590,7 @@ export default function App() {
       };
     });
     if (isLast) {
+      emitSparkle('celebrate');
       showToast('Kuis M1 Know Your Normal selesai!');
     }
   };
@@ -763,7 +768,11 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col">
+    <div className="relative min-h-[100dvh] flex flex-col">
+      {/* Ambient floating sage-blush glows + desktop pointer light + sparkle bursts */}
+      <AmbientBackdrop />
+      <SparkleOverlay />
+
       {/* Live Toast Region (Sonner-calibrated CSS transitions + symmetric bottom enter/exit) */}
       <div
         aria-live="polite"
@@ -805,7 +814,7 @@ export default function App() {
       />
 
       {/* Main Content */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 pb-28 md:pb-12">
+      <main className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 pb-28 md:pb-12">
         {activeTab === 'rhythm' && (
           <RhythmView
             appState={appState}
@@ -827,6 +836,7 @@ export default function App() {
             onDeleteCycleRecord={handleDeleteCycleRecord}
             onCompleteOnboarding={handleCompleteOnboarding}
             onOpenCareTab={() => setActiveTab('care')}
+            onOpenCurriculumTab={() => setActiveTab('curriculum')}
             onGoToPreTest={() => navigateToCurriculumSection('prepost')}
           />
         )}

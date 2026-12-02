@@ -42,6 +42,9 @@ import {
 import { CycleLogView } from './CycleLogView';
 import { CycleRing } from './CycleRing';
 import { OnboardingBanner } from './OnboardingBanner';
+import { PhilosophyBanner } from './motion/PhilosophyBanner';
+import { RevealSection } from './motion/RevealSection';
+import { emitSparkleFromEvent } from './motion/SparkleEngine';
 
 interface RhythmViewProps {
   appState: AppState;
@@ -61,6 +64,7 @@ interface RhythmViewProps {
   onDeleteCycleRecord: (id: string) => void;
   onCompleteOnboarding: (next: OnboardingState) => void;
   onOpenCareTab: () => void;
+  onOpenCurriculumTab: () => void;
   onGoToPreTest: () => void;
 }
 
@@ -87,6 +91,7 @@ export function RhythmView({
   onDeleteCycleRecord,
   onCompleteOnboarding,
   onOpenCareTab,
+  onOpenCurriculumTab,
   onGoToPreTest,
 }: RhythmViewProps) {
   const [subView, setSubView] = useState<'overview' | 'calendar'>('overview');
@@ -196,8 +201,11 @@ export function RhythmView({
 
           <button
             type="button"
-            onClick={onLogPeriodStartToday}
-            className="pressable min-h-[44px] px-4 py-2 rounded-[12px] bg-accent-primary hover:bg-accent-primaryHover text-[#FFFDFC] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+            onClick={(e) => {
+              emitSparkleFromEvent(e, 'tap');
+              onLogPeriodStartToday();
+            }}
+            className="pressable btn-halo min-h-[44px] px-4 py-2 rounded-[12px] bg-accent-primary hover:bg-accent-primaryHover text-[#FFFDFC] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
           >
             <Droplet
               className="w-4 h-4 text-[#FCEAEA] fill-[#FCEAEA] shrink-0"
@@ -230,7 +238,7 @@ export function RhythmView({
             <button
               type="button"
               onClick={onOpenCareTab}
-              className="pressable min-h-[44px] px-4 py-2 rounded-[12px] bg-accent-primary hover:bg-accent-primaryHover text-[#FFFDFC] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap"
+              className="pressable btn-halo min-h-[44px] px-4 py-2 rounded-[12px] bg-accent-primary hover:bg-accent-primaryHover text-[#FFFDFC] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap"
             >
               <ClipboardList className="w-4 h-4" aria-hidden="true" />
               <span>
@@ -480,10 +488,11 @@ export function RhythmView({
           </div>
 
           {/* Daily Check-in Card (Mood + Flow + Daily Symptoms + Red Flag Signals) */}
-          <section
-            aria-labelledby="checkin-heading"
-            className="surface-panel rounded-[16px] p-5 sm:p-7 space-y-6"
-          >
+          <RevealSection>
+            <section
+              aria-labelledby="checkin-heading"
+              className="surface-panel rounded-[16px] p-5 sm:p-7 space-y-6"
+            >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[rgba(94,33,43,0.12)]">
               <div>
                 <h3
@@ -540,7 +549,10 @@ export function RhythmView({
                         <button
                           key={label}
                           type="button"
-                          onClick={() => onSelectMood(TODAY_STR, label)}
+                          onClick={(e) => {
+                            emitSparkleFromEvent(e, 'tap');
+                            onSelectMood(TODAY_STR, label);
+                          }}
                           aria-pressed={isSelected}
                           className={`pressable min-h-[64px] p-2 rounded-[12px] flex flex-col items-center justify-center gap-1 text-center ${spanLastOnMobile} ${
                             isSelected
@@ -662,7 +674,13 @@ export function RhythmView({
                 </div>
               </div>
             </div>
-          </section>
+            </section>
+          </RevealSection>
+
+          {/* Editorial Deep Burgundy Philosophy Banner (adapted from mariejadicentil.com) */}
+          <RevealSection>
+            <PhilosophyBanner onExploreCurriculum={onOpenCurriculumTab} />
+          </RevealSection>
         </>
       )}
     </section>

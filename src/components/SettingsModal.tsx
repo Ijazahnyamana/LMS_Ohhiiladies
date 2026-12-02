@@ -149,7 +149,7 @@ export function SettingsModal({
             type="button"
             onClick={requestClose}
             aria-label="Tutup dialog pengaturan siklus"
-            className="pressable min-h-[44px] min-w-[44px] rounded-[12px] bg-surface-subtle hover:bg-accent-blush text-ink-primary flex items-center justify-center shrink-0"
+            className="pressable btn-close-spin min-h-[44px] min-w-[44px] rounded-[12px] bg-surface-subtle hover:bg-accent-blush text-ink-primary flex items-center justify-center shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -303,7 +303,7 @@ export function SettingsModal({
             </button>
             <button
               type="submit"
-              className="pressable flex-1 min-h-[44px] px-4 py-2.5 rounded-[12px] bg-accent-primary hover:bg-accent-primaryHover text-[#FFFDFC] text-xs sm:text-sm font-semibold whitespace-nowrap"
+              className="pressable btn-halo flex-1 min-h-[44px] px-4 py-2.5 rounded-[12px] bg-accent-primary hover:bg-accent-primaryHover text-[#FFFDFC] text-xs sm:text-sm font-semibold whitespace-nowrap"
             >
               Simpan Perubahan
             </button>
