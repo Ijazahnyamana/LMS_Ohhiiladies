@@ -1,7 +1,11 @@
+import { useState } from 'react';
 import {
+  ArrowLeft,
+  ArrowRight,
   BadgeCheck,
   CalendarClock,
   CheckCircle2,
+  ChevronDown,
   FileSearch,
   Scale,
   SearchCheck,
@@ -18,198 +22,265 @@ const CRITERIA = [
   {
     key: 'Siapa',
     Icon: UserCheck,
-    desc: 'Apakah penulis memiliki kompetensi klinis (SpOG, bidan, ahli gizi, psikolog, apoteker) atau hanya akun anonim/influencer?',
+    desc: 'Punya latar medis (SpOG, bidan, ahli gizi, psikolog, apoteker) atau akun anonim?',
   },
   {
     key: 'Bukti',
     Icon: FileSearch,
-    desc: 'Merujuk panduan klinis (FIGO, ACOG, WHO) atau studi peer-reviewed, atau sekadar testimoni tunggal?',
+    desc: 'Merujuk panduan klinis (FIGO, ACOG, WHO) atau sekadar testimoni tunggal?',
   },
   {
     key: 'Tanggal',
     Icon: CalendarClock,
-    desc: 'Kapan materi diterbitkan atau direvisi? Ilmu kesehatan terus diperbarui (mis. konsensus PMOS 2026).',
+    desc: 'Kapan terbit/direvisi? Ilmu kesehatan terus diperbarui (mis. PMOS 2026).',
   },
   {
     key: 'Kepentingan',
     Icon: Scale,
-    desc: 'Adakah sponsor, jualan suplemen, atau promosi produk yang disembunyikan di balik narasi ketakutan?',
+    desc: 'Ada jualan produk, sponsor, atau promosi tersembunyi di balik ceritanya?',
   },
 ];
 
 const VERDICT_OPTIONS = [
-  { id: 'sebagian-selaras', label: 'Sebagian Selaras (Perlu Konteks)' },
+  { id: 'sebagian-selaras', label: 'Sebagian Benar (Perlu Konteks)' },
   { id: 'tidak-didukung', label: 'Tidak Didukung / Mispersepsi' },
-  { id: 'belum-terverifikasi', label: 'Belum Terverifikasi / Tradisional' },
+  { id: 'belum-terverifikasi', label: 'Belum Terbukti / Tradisional' },
 ];
 
 export function FactCheckView({
   answers,
   onSelectAnswer,
 }: FactCheckViewProps) {
+  const [claimIdx, setClaimIdx] = useState(0);
+  const [dir, setDir] = useState<'forward' | 'backward'>('forward');
+
   const answeredCount = Object.keys(answers).length;
+  const totalClaims = FACT_CHECK_CLAIMS.length;
+  const item = FACT_CHECK_CLAIMS[claimIdx];
+  const chosen = answers[item.id];
+  const isRevealed = Boolean(chosen);
+  const isMatch = chosen === item.verdict;
+
+  const goClaim = (nextIdx: number) => {
+    if (nextIdx < 0 || nextIdx >= totalClaims) return;
+    setDir(nextIdx >= claimIdx ? 'forward' : 'backward');
+    setClaimIdx(nextIdx);
+  };
 
   return (
-    <div className="space-y-6 panel-enter">
-      {/* 4 Criteria Framework */}
-      <div className="editorial-wash rounded-[16px] p-5 sm:p-6 space-y-5">
+    <div className="space-y-5 panel-enter">
+      {/* Compact Header + Collapsible 4 Criteria */}
+      <div className="editorial-wash rounded-[16px] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-ink-primary">
-              Fact-check Corner · Cara Saring Info Kesehatan
+              Fact-check Corner · Saring Info Viral
             </h3>
-            <p className="text-xs sm:text-sm text-ink-secondary prose-measure mt-1 leading-relaxed">
-              Latihan cepat menilai konten viral soal haid, vaksin HPV, suplemen, dan diet memakai 4 pertanyaan cek sumber.
+            <p className="text-xs sm:text-sm text-ink-secondary prose-measure mt-1">
+              Uji 1 klaim per layar memakai 4 cek cepat: <strong>Siapa · Bukti · Tanggal · Kepentingan</strong>.
             </p>
           </div>
           <span className="px-3 py-1.5 rounded-full bg-surface-elevated border border-[rgba(94,33,43,0.14)] text-xs font-bold text-ink-primary tabular-nums self-start sm:self-auto whitespace-nowrap">
-            {answeredCount}/{FACT_CHECK_CLAIMS.length} klaim diuji
+            {answeredCount}/{totalClaims} klaim diuji
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-          {CRITERIA.map(({ key, Icon, desc }) => (
-            <div
-              key={key}
-              className="bg-surface-elevated/92 rounded-[12px] p-4 border border-[rgba(94,33,43,0.12)] space-y-1.5"
-            >
-              <div className="flex items-center gap-2 text-accent-primary">
-                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span className="text-sm font-bold text-ink-primary">{key}</span>
+        <details className="acc-panel">
+          <summary className="px-4 py-2.5 flex items-center justify-between gap-2 text-xs font-bold text-ink-primary">
+            <span>Cara Cepat Cek 4 Kriteria Sumber</span>
+            <ChevronDown className="acc-chevron w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
+          </summary>
+          <div className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {CRITERIA.map(({ key, Icon, desc }) => (
+              <div
+                key={key}
+                className="surface-tinted rounded-[10px] p-3 space-y-1"
+              >
+                <div className="flex items-center gap-1.5 text-accent-primary">
+                  <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span className="text-xs font-bold text-ink-primary">{key}</span>
+                </div>
+                <p className="text-[11px] text-ink-secondary leading-relaxed">{desc}</p>
               </div>
-              <p className="text-xs text-ink-secondary leading-relaxed">{desc}</p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </details>
       </div>
 
-      {/* Interactive Claims Evaluator */}
-      <div className="surface-panel rounded-[16px] p-5 sm:p-6 space-y-5">
-        <div className="pb-4 border-b border-[rgba(94,33,43,0.12)]">
-          <h4 className="font-serif text-2xl font-bold text-ink-primary">
-            Uji 6 Klaim Populer dari Komunitas &amp; Media Sosial
-          </h4>
-          <p className="text-xs sm:text-sm text-ink-secondary mt-0.5">
-            Pilih penilaianmu untuk tiap klaim, lalu lihat bedah 4 kriteria dan rujukan klinisnya.
-          </p>
+      {/* 1-Claim-per-Screen Interactive Deck */}
+      <div className="surface-panel rounded-[16px] p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Pilih nomor klaim">
+            {FACT_CHECK_CLAIMS.map((c, idx) => {
+              const isCurrent = idx === claimIdx;
+              const done = Boolean(answers[c.id]);
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => goClaim(idx)}
+                  aria-current={isCurrent ? 'step' : undefined}
+                  className={`pressable w-8 h-8 rounded-[9px] text-xs font-bold tabular-nums border ${
+                    isCurrent
+                      ? 'bg-accent-primary text-[#FFFDFC] border-accent-primary'
+                      : done
+                        ? 'bg-accent-sage text-accent-sageText border-[rgba(61,85,56,0.3)]'
+                        : 'bg-surface-subtle text-ink-secondary border-[rgba(94,33,43,0.14)]'
+                  }`}
+                >
+                  {idx + 1}
+                </button>
+              );
+            })}
+          </div>
+          <span className="text-xs font-semibold text-ink-muted tabular-nums">
+            Klaim {claimIdx + 1} dari {totalClaims}
+          </span>
         </div>
 
-        <div className="space-y-6">
-          {FACT_CHECK_CLAIMS.map((item, idx) => {
-            const chosen = answers[item.id];
-            const isRevealed = Boolean(chosen);
-            const isMatch = chosen === item.verdict;
+        <div className="overflow-x-clip">
+          <article
+            key={item.id}
+            className={`${
+              dir === 'forward' ? 'step-enter-forward' : 'step-enter-backward'
+            } surface-tinted rounded-[14px] p-5 space-y-4`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold text-accent-primary">
+                {item.context}
+              </span>
+              {isRevealed && (
+                <span
+                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                    isMatch
+                      ? 'bg-accent-sage text-accent-sageText'
+                      : 'bg-status-amberBg text-status-amberText'
+                  }`}
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{item.verdictLabel}</span>
+                </span>
+              )}
+            </div>
 
-            return (
-              <article
-                key={item.id}
-                className="pt-5 first:pt-0 border-t first:border-t-0 border-[rgba(94,33,43,0.12)] space-y-3"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-accent-primary">
-                    Klaim #{idx + 1} · {item.context}
-                  </span>
-                  {isRevealed && (
-                    <span
-                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                        isMatch
-                          ? 'bg-accent-sage text-accent-sageText'
-                          : 'bg-status-amberBg text-status-amberText'
-                      }`}
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{item.verdictLabel}</span>
-                    </span>
-                  )}
-                </div>
+            <p className="font-serif text-xl sm:text-2xl font-bold text-ink-primary leading-snug prose-measure">
+              {item.claim}
+            </p>
 
-                <p className="font-serif text-xl sm:text-2xl font-semibold text-ink-primary leading-snug prose-measure">
-                  {item.claim}
+            <div className="flex flex-wrap gap-2">
+              {VERDICT_OPTIONS.map((opt) => {
+                const active = chosen === opt.id;
+                const isTrueVerdict = isRevealed && opt.id === item.verdict;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => onSelectAnswer(item.id, opt.id)}
+                    aria-pressed={active}
+                    className={`pressable min-h-[42px] px-3.5 py-2 rounded-[10px] border text-xs font-semibold ${
+                      isTrueVerdict
+                        ? 'bg-accent-sage border-accent-sageText text-accent-sageText'
+                        : active
+                          ? 'bg-accent-primary border-accent-primary text-[#FFFDFC]'
+                          : 'bg-surface-elevated border-[rgba(94,33,43,0.16)] text-ink-secondary hover:bg-surface-subtle'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {isRevealed && (
+              <div className="alert-enter bg-surface-elevated rounded-[12px] p-4 border border-[rgba(94,33,43,0.12)] space-y-3">
+                <p className="text-xs sm:text-sm font-semibold text-ink-primary leading-relaxed">
+                  Intinya: {item.summary}{' '}
+                  <span className="text-ink-muted font-normal">({item.source})</span>
                 </p>
 
-                <div className="flex flex-wrap gap-2">
-                  {VERDICT_OPTIONS.map((opt) => {
-                    const active = chosen === opt.id;
-                    const isTrueVerdict = isRevealed && opt.id === item.verdict;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => onSelectAnswer(item.id, opt.id)}
-                        aria-pressed={active}
-                        className={`pressable min-h-[40px] px-3.5 py-1.5 rounded-[10px] border text-xs font-semibold ${
-                          isTrueVerdict
-                            ? 'bg-accent-sage border-accent-sageText text-accent-sageText'
-                            : active
-                              ? 'bg-accent-primary border-accent-primary text-[#FFFDFC]'
-                              : 'bg-surface-elevated border-[rgba(94,33,43,0.16)] text-ink-secondary hover:bg-surface-subtle'
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {isRevealed && (
-                  <div className="alert-enter surface-tinted rounded-[12px] p-4 space-y-3">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                      <p className="text-ink-secondary leading-relaxed">
-                        <strong className="text-ink-primary">Siapa:</strong>{' '}
-                        {item.criteriaBreakdown.siapa}
-                      </p>
-                      <p className="text-ink-secondary leading-relaxed">
-                        <strong className="text-ink-primary">Bukti:</strong>{' '}
-                        {item.criteriaBreakdown.bukti}
-                      </p>
-                      <p className="text-ink-secondary leading-relaxed">
-                        <strong className="text-ink-primary">Tanggal:</strong>{' '}
-                        {item.criteriaBreakdown.tanggal}
-                      </p>
-                      <p className="text-ink-secondary leading-relaxed">
-                        <strong className="text-ink-primary">Kepentingan:</strong>{' '}
-                        {item.criteriaBreakdown.kepentingan}
-                      </p>
-                    </div>
-                    <p className="text-xs sm:text-sm font-medium text-ink-primary pt-2 border-t border-[rgba(94,33,43,0.1)]">
-                      Kesimpulan praktis: {item.summary}{' '}
-                      <span className="text-ink-muted font-normal">({item.source})</span>
+                <details className="acc-panel">
+                  <summary className="px-3.5 py-2 flex items-center justify-between gap-2 text-xs font-semibold text-ink-secondary">
+                    <span>Lihat bedah 4 kriteria (Siapa · Bukti · Tanggal · Kepentingan)</span>
+                    <ChevronDown className="acc-chevron w-3.5 h-3.5 text-ink-muted shrink-0" />
+                  </summary>
+                  <div className="p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    <p className="text-ink-secondary leading-relaxed">
+                      <strong className="text-ink-primary">Siapa:</strong>{' '}
+                      {item.criteriaBreakdown.siapa}
+                    </p>
+                    <p className="text-ink-secondary leading-relaxed">
+                      <strong className="text-ink-primary">Bukti:</strong>{' '}
+                      {item.criteriaBreakdown.bukti}
+                    </p>
+                    <p className="text-ink-secondary leading-relaxed">
+                      <strong className="text-ink-primary">Tanggal:</strong>{' '}
+                      {item.criteriaBreakdown.tanggal}
+                    </p>
+                    <p className="text-ink-secondary leading-relaxed">
+                      <strong className="text-ink-primary">Kepentingan:</strong>{' '}
+                      {item.criteriaBreakdown.kepentingan}
                     </p>
                   </div>
-                )}
-              </article>
-            );
-          })}
+                </details>
+              </div>
+            )}
+          </article>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 pt-1">
+          <button
+            type="button"
+            disabled={claimIdx === 0}
+            onClick={() => goClaim(claimIdx - 1)}
+            className="pressable min-h-[40px] px-3.5 py-1.5 rounded-[10px] bg-surface-subtle hover:bg-accent-blush disabled:opacity-40 text-ink-primary text-xs font-semibold inline-flex items-center gap-1.5"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Klaim Sebelumnya</span>
+          </button>
+          <button
+            type="button"
+            disabled={claimIdx === totalClaims - 1}
+            onClick={() => goClaim(claimIdx + 1)}
+            className="pressable min-h-[40px] px-4 py-1.5 rounded-[10px] bg-accent-primary hover:bg-accent-primaryHover disabled:opacity-40 text-[#FFFDFC] text-xs font-semibold inline-flex items-center gap-1.5"
+          >
+            <span>Klaim Berikutnya</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
         </div>
       </div>
 
-      {/* Transparent Source & Review Register (Section 24.2) */}
-      <div className="surface-panel rounded-[16px] p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[rgba(94,33,43,0.12)]">
-          <div>
-            <h4 className="font-serif text-2xl font-bold text-ink-primary inline-flex items-center gap-2">
-              <SearchCheck className="w-5 h-5 text-accent-primary" aria-hidden="true" />
-              <span>Register Sumber &amp; Tata Kelola Klinis</span>
-            </h4>
-            <p className="text-xs text-ink-secondary mt-0.5">
-              Di sini kami pisahkan dengan jujur mana panduan dokter, mana temuan riset, dan mana kebiasaan tradisional yang belum terbukti secara medis (Desember 2026).
-            </p>
+      {/* Collapsible Transparent Source & Review Register */}
+      <details className="acc-panel">
+        <summary className="px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <SearchCheck className="w-5 h-5 text-accent-primary shrink-0" aria-hidden="true" />
+            <div>
+              <span className="font-serif text-xl font-bold text-ink-primary block leading-tight">
+                Daftar Lengkap Sumber &amp; Status Review ({SOURCE_REGISTER.length} Rujukan)
+              </span>
+              <span className="text-xs text-ink-secondary">
+                Klik untuk melihat rincian bukti FIGO, ACOG, WHO, Lancet, hingga kebiasaan tradisional.
+              </span>
+            </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-sage text-accent-sageText text-xs font-bold">
-            <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Wajib Review SpOG &amp; Apoteker Sebelum Final</span>
-          </span>
-        </div>
+          <div className="flex items-center gap-2">
+            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent-sage text-accent-sageText text-[11px] font-bold">
+              <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Transparan</span>
+            </span>
+            <ChevronDown className="acc-chevron w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
+          </div>
+        </summary>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse min-w-[640px]">
+        <div className="p-5 overflow-x-auto">
+          <table className="w-full text-left text-xs border-collapse min-w-[600px]">
             <thead>
               <tr className="border-b border-[rgba(94,33,43,0.14)] text-ink-muted">
-                <th className="py-2.5 pr-3 font-bold">Topik</th>
-                <th className="py-2.5 px-3 font-bold">Ringkasan Bukti</th>
-                <th className="py-2.5 px-3 font-bold">Jenis</th>
-                <th className="py-2.5 px-3 font-bold">Sumber</th>
-                <th className="py-2.5 pl-3 font-bold">Status Review</th>
+                <th className="py-2 pr-3 font-bold">Topik</th>
+                <th className="py-2 px-3 font-bold">Ringkasan Bukti</th>
+                <th className="py-2 px-3 font-bold">Jenis</th>
+                <th className="py-2 px-3 font-bold">Sumber</th>
+                <th className="py-2 pl-3 font-bold">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[rgba(94,33,43,0.1)]">
@@ -243,7 +314,7 @@ export function FactCheckView({
             </tbody>
           </table>
         </div>
-      </div>
+      </details>
     </div>
   );
 }

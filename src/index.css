@@ -694,6 +694,53 @@
   clip-path: inset(0 round 16px);
 }
 
+/* Native accessible accordion (<details class="acc-panel">) inspired by mariejadicentil.com */
+.acc-panel {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background-color: var(--bg-surface-elevated);
+  overflow: hidden;
+  transition-property: border-color, background-color;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.acc-panel summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition-property: background-color, color;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.acc-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+.acc-panel[open] > summary {
+  background-color: rgba(252, 234, 234, 0.52);
+  border-bottom: 1px solid rgba(94, 33, 43, 0.1);
+}
+
+.acc-panel .acc-chevron {
+  transition-property: transform;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.acc-panel[open] .acc-chevron {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .acc-panel:hover {
+    border-color: var(--border-strong);
+  }
+}
+
 /* Intentional prefers-reduced-motion: drop spatial movement & loops, preserve gentle opacity/state cues */
 @media (prefers-reduced-motion: reduce) {
   html {

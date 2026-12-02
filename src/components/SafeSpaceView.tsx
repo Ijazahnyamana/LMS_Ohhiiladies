@@ -4,6 +4,7 @@ import {
   CalendarClock,
   Check,
   CheckCircle2,
+  ChevronDown,
   ClipboardList,
   Lock,
   MessageSquarePlus,
@@ -539,29 +540,30 @@ export function SafeSpaceView({
         </div>
       </RevealSection>
 
-      {/* 4. Governance & Trust Charter (Section 24.2) */}
+      {/* 4. Governance & Trust Charter (Collapsible) */}
       <RevealSection>
-        <div className="surface-panel rounded-[16px] p-5 sm:p-6 space-y-4">
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-accent-sageText shrink-0" aria-hidden="true" />
-          <h3 className="font-serif text-2xl font-bold text-ink-primary">
-            Tata Kelola, Privasi &amp; Kemandirian Edukasi LnG
-          </h3>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          {GOVERNANCE_PRINCIPLES.map((g) => (
-            <div
-              key={g.title}
-              className="surface-tinted rounded-[12px] p-4 space-y-1.5"
-            >
-              <h4 className="text-xs sm:text-sm font-bold text-ink-primary">
-                {g.title}
-              </h4>
-              <p className="text-xs text-ink-secondary leading-relaxed">{g.desc}</p>
-            </div>
-          ))}
-        </div>
-        </div>
+        <details className="acc-panel">
+          <summary className="px-5 py-4 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 font-serif text-xl sm:text-2xl font-bold text-ink-primary">
+              <ShieldCheck className="w-5 h-5 text-accent-sageText shrink-0" aria-hidden="true" />
+              <span>Komitmen Privasi &amp; Kemandirian Edukasi LnG</span>
+            </span>
+            <ChevronDown className="acc-chevron w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
+          </summary>
+          <div className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {GOVERNANCE_PRINCIPLES.map((g) => (
+              <div
+                key={g.title}
+                className="surface-tinted rounded-[12px] p-4 space-y-1.5"
+              >
+                <h4 className="text-xs sm:text-sm font-bold text-ink-primary">
+                  {g.title}
+                </h4>
+                <p className="text-xs text-ink-secondary leading-relaxed">{g.desc}</p>
+              </div>
+            ))}
+          </div>
+        </details>
       </RevealSection>
     </section>
   );

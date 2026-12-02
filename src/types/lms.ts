@@ -259,6 +259,15 @@ export interface ModuleMetadata {
   duration: string;
   loCode: string;
   loSummary: string;
+  keyStat: {
+    figure: string;
+    caption: string;
+    source: string;
+  };
+  quickBullets: Array<{
+    lead: string;
+    text: string;
+  }>;
   evidenceAnchors: string[];
   corePoints: string[];
   isOptional?: boolean;

@@ -7,6 +7,7 @@ import {
   Calendar,
   Check,
   CheckCircle2,
+  ChevronDown,
   ClipboardList,
   Cloud,
   Droplet,
@@ -43,6 +44,7 @@ import { CycleLogView } from './CycleLogView';
 import { CycleRing } from './CycleRing';
 import { OnboardingBanner } from './OnboardingBanner';
 import { PhilosophyBanner } from './motion/PhilosophyBanner';
+import { RangeGauge } from './motion/RangeGauge';
 import { RevealSection } from './motion/RevealSection';
 import { emitSparkleFromEvent } from './motion/SparkleEngine';
 
@@ -95,6 +97,7 @@ export function RhythmView({
   onGoToPreTest,
 }: RhythmViewProps) {
   const [subView, setSubView] = useState<'overview' | 'calendar'>('overview');
+  const [guidanceTab, setGuidanceTab] = useState<'activity' | 'nutrition' | 'reflection'>('activity');
 
   const status = calculateCycleStatus(TODAY_STR, appState);
   const activePhaseKey = previewPhaseKey ?? status.phaseKey;
@@ -251,51 +254,69 @@ export function RhythmView({
           </div>
         </div>
 
-        {/* 4 Clinical Parameters Row (non-uniform one-shot wave stagger <= 260ms) */}
+        {/* 4 Clinical Parameters Row with Visual Range Gauges */}
         <div className="wave-group grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-[rgba(94,33,43,0.14)]">
-          <div className="bg-surface-elevated/90 rounded-[12px] p-3.5 border border-[rgba(94,33,43,0.12)]">
+          <div className="bg-surface-elevated/92 rounded-[12px] p-3.5 border border-[rgba(94,33,43,0.12)]">
             <span className="text-[11px] font-bold text-ink-muted block">
-              1. Frekuensi (Panjang Siklus)
+              1. Panjang Siklus
             </span>
             <p className="font-serif text-2xl font-bold text-ink-primary tabular-nums mt-0.5">
               {pattern.averageCycleLength} hari
             </p>
-            <p className="text-[11px] text-ink-secondary mt-1 leading-snug">
-              FIGO: 24–38 hari ({pattern.figoFrequencyOk ? 'Sesuai' : 'Di luar'}) · ACOG: 21–35 hari ({pattern.acogFrequencyOk ? 'Sesuai' : 'Di atas'})
-            </p>
+            <RangeGauge
+              value={pattern.averageCycleLength}
+              min={15}
+              max={45}
+              normalStart={24}
+              normalEnd={38}
+              secondaryStart={21}
+              secondaryEnd={35}
+              leftLabel="15"
+              normalLabel="FIGO 24–38 hr"
+              rightLabel="45+"
+              isAlert={!pattern.figoFrequencyOk}
+            />
           </div>
 
-          <div className="bg-surface-elevated/90 rounded-[12px] p-3.5 border border-[rgba(94,33,43,0.12)]">
+          <div className="bg-surface-elevated/92 rounded-[12px] p-3.5 border border-[rgba(94,33,43,0.12)]">
             <span className="text-[11px] font-bold text-ink-muted block">
-              2. Durasi Perdarahan
+              2. Lama Haid
             </span>
             <p className="font-serif text-2xl font-bold text-ink-primary tabular-nums mt-0.5">
               {pattern.latestPeriodDuration} hari
             </p>
-            <p className="text-[11px] text-ink-secondary mt-1 leading-snug">
-              Rujukan FIGO: ≤ 8 hari ({pattern.figoDurationOk ? 'Dalam batas' : 'Berkepanjangan'})
-            </p>
+            <RangeGauge
+              value={pattern.latestPeriodDuration}
+              min={1}
+              max={14}
+              normalStart={2}
+              normalEnd={8}
+              leftLabel="1"
+              normalLabel="Normal ≤ 8 hr"
+              rightLabel="> 8 cek"
+              isAlert={!pattern.figoDurationOk}
+            />
           </div>
 
-          <div className="bg-surface-elevated/90 rounded-[12px] p-3.5 border border-[rgba(94,33,43,0.12)]">
+          <div className="bg-surface-elevated/92 rounded-[12px] p-3.5 border border-[rgba(94,33,43,0.12)]">
             <span className="text-[11px] font-bold text-ink-muted block">
               3. Keteraturan (Usia {appState.ageGroup})
             </span>
             <p className="font-serif text-2xl font-bold text-ink-primary tabular-nums mt-0.5">
               {pattern.variationDays !== null
-                ? `Selisih ${pattern.variationDays} hari`
+                ? `Selisih ${pattern.variationDays} hr`
                 : 'Catat ≥2 siklus'}
             </p>
-            <p className="text-[11px] text-ink-secondary mt-1 leading-snug">
+            <p className="text-[11px] text-ink-secondary mt-2 leading-snug">
               {pattern.variationDays !== null
-                ? `Rentang ${pattern.shortestCycle}–${pattern.longestCycle} hr · Batas FIGO ≤ ${pattern.regularityLimit} hr`
-                : `Batas FIGO untuk usiamu: ≤ ${pattern.regularityLimit} hari`}
+                ? `${pattern.shortestCycle}–${pattern.longestCycle} hr · Batas ≤ ${pattern.regularityLimit} hr`
+                : `Batas teratur: ≤ ${pattern.regularityLimit} hari`}
             </p>
           </div>
 
-          <div className="bg-surface-elevated/90 rounded-[12px] p-3.5 border border-[rgba(94,33,43,0.12)]">
+          <div className="bg-surface-elevated/92 rounded-[12px] p-3.5 border border-[rgba(94,33,43,0.12)]">
             <span className="text-[11px] font-bold text-ink-muted block">
-              4. Sinyal Tanda Bahaya
+              4. Tanda Bahaya
             </span>
             <p
               className={`font-serif text-2xl font-bold tabular-nums mt-0.5 ${
@@ -305,16 +326,16 @@ export function RhythmView({
               }`}
             >
               {pattern.activeRedFlags.length > 0
-                ? `${pattern.activeRedFlags.length} Sinyal`
-                : 'Tidak Ada'}
+                ? `${pattern.activeRedFlags.length} Tanda`
+                : 'Aman'}
             </p>
-            <p className="text-[11px] text-ink-secondary mt-1 leading-snug">
-              Keputusan awal:{' '}
+            <p className="text-[11px] text-ink-secondary mt-2 leading-snug">
+              Langkah:{' '}
               <strong className="text-ink-primary uppercase">
                 {pattern.recommendedDecision === 'periksa'
                   ? 'Periksa'
                   : pattern.recommendedDecision === 'ubah'
-                    ? 'Ubah Kebiasaan'
+                    ? 'Pantau / Ubah'
                     : 'Amati'}
               </strong>
             </p>
@@ -444,46 +465,68 @@ export function RhythmView({
               </div>
             </div>
 
-            {/* Structured Evidence-Grounded Guidance (Flat divided columns, no nested heavy cards) */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-6 border-t border-[rgba(94,33,43,0.13)]">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-accent-sageText shrink-0" aria-hidden="true" />
-                  <h4 className="font-serif text-lg font-bold text-ink-primary">
-                    Gerak &amp; Energi Personal
-                  </h4>
+            {/* Scannable 1-at-a-time Phase Guidance Tabs + Collapsible Evidence/Fiqh */}
+            <div className="pt-5 border-t border-[rgba(94,33,43,0.13)] space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div
+                  role="tablist"
+                  aria-label="Panduan fase"
+                  className="flex flex-wrap sm:inline-flex w-full sm:w-auto p-1 rounded-[12px] bg-surface-subtle/90 border border-[rgba(94,33,43,0.12)] gap-1"
+                >
+                  {(
+                    [
+                      { id: 'activity', label: 'Gerak & Energi', Icon: Zap },
+                      { id: 'nutrition', label: 'Gizi Lokal', Icon: Heart },
+                      { id: 'reflection', label: 'Refleksi', Icon: BookOpen },
+                    ] as const
+                  ).map(({ id, label, Icon }) => {
+                    const active = guidanceTab === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setGuidanceTab(id)}
+                        className={`pressable flex-auto sm:flex-none min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-[9px] text-[11px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap ${
+                          active
+                            ? 'bg-surface-elevated text-ink-primary border border-[rgba(94,33,43,0.15)]'
+                            : 'text-ink-secondary hover:text-ink-primary'
+                        }`}
+                      >
+                        <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-accent-primary shrink-0" aria-hidden="true" />
+                        <span>{label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
-                <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                  {content.activity}
+              </div>
+
+              <div
+                key={`${activePhaseKey}-${guidanceTab}`}
+                className="readout-swap bg-surface-elevated/92 rounded-[12px] p-4 border border-[rgba(94,33,43,0.12)]"
+              >
+                <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed prose-measure">
+                  {guidanceTab === 'activity'
+                    ? content.activity
+                    : guidanceTab === 'nutrition'
+                      ? content.nutrition
+                      : content.reflection}
                 </p>
               </div>
 
-              <div className="space-y-2 md:border-l md:border-[rgba(94,33,43,0.1)] md:pl-5">
-                <div className="flex items-center gap-2">
-                  <Heart className="w-4 h-4 text-accent-primary shrink-0" aria-hidden="true" />
-                  <h4 className="font-serif text-lg font-bold text-ink-primary">
-                    Gizi Lokal &amp; Perawatan
-                  </h4>
+              <details className="acc-panel">
+                <summary className="px-4 py-2.5 flex items-center justify-between gap-2 text-xs font-semibold text-ink-secondary">
+                  <span>Lihat sumber ilmiah &amp; catatan fikih fase ini</span>
+                  <ChevronDown className="acc-chevron w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
+                </summary>
+                <div className="px-4 py-3 space-y-2 text-xs text-ink-secondary leading-relaxed prose-measure">
+                  <p>{content.evidenceNote}</p>
+                  <p className="pt-2 border-t border-[rgba(94,33,43,0.1)] text-ink-muted">
+                    {content.spiritual}
+                  </p>
                 </div>
-                <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                  {content.nutrition}
-                </p>
-              </div>
-
-              <div className="space-y-2 md:border-l md:border-[rgba(94,33,43,0.1)] md:pl-5">
-                <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-accent-primary shrink-0" aria-hidden="true" />
-                  <h4 className="font-serif text-lg font-bold text-ink-primary">
-                    Refleksi &amp; Catatan Bukti
-                  </h4>
-                </div>
-                <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                  {content.reflection}
-                </p>
-                <p className="text-[11px] text-ink-muted pt-1 leading-relaxed">
-                  {content.evidenceNote}
-                </p>
-              </div>
+              </details>
             </div>
           </div>
 
