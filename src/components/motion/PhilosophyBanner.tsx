@@ -7,6 +7,28 @@ export function PhilosophyBanner({
 }: PhilosophyBannerProps) {
   return (
     <div className="editorial-dark-banner relative p-6 sm:p-8 text-[#FFFDFC] overflow-hidden">
+      {/* Zero-WebGL Vanta-FOG-style slow-breathing CSS aurora layers + fine velvet grain */}
+      <div
+        aria-hidden="true"
+        className="banner-aurora-1 pointer-events-none absolute -top-24 -right-20 w-[340px] h-[340px] rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(236, 152, 162, 0.34) 0%, rgba(217, 138, 138, 0.14) 42%, rgba(217, 138, 138, 0) 72%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="banner-aurora-2 pointer-events-none absolute -bottom-28 -left-16 w-[320px] h-[320px] rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(142, 168, 134, 0.30) 0%, rgba(142, 168, 134, 0.12) 44%, rgba(142, 168, 134, 0) 72%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="banner-grain pointer-events-none absolute inset-0"
+      />
+
       {/* Three subtle twinkling 4-point stars (adapted from mariejadicentil.com dark mission banner) */}
       <svg
         width="18"
